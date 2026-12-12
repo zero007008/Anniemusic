@@ -1,0 +1,13 @@
+name = "velora-music-api"
+main = "src/worker.js"
+compatibility_date = "2026-12-12"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "velora-db"
+database_id = "fb8a3991-6439-430b-a602-53cdca0f878c"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["0 3 * * *"]
