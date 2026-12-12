@@ -27,7 +27,7 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}header{position:st
 .player-volume{display:flex;align-items:center;gap:8px;color:#f3b6d7}.player-volume input{width:65px}
 #playerStatus{font-size:10px;color:#f2b9d9;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #audio{display:none}
-@media(max-width:680px){main{padding:18px 5%}.hero{padding-top:24px}.hero h1{letter-spacing:-2px}.tracks{grid-template-columns:1fr}.section-head h2{font-size:20px}.player-inner{grid-template-columns:1fr auto;gap:6px 10px}.now{grid-column:1}.audio-wrap{grid-column:1/-1;grid-row:2}.player-buttons{grid-column:2;grid-row:1}.player{padding-left:4%;padding-right:4%}}
+@media(max-width:680px){main{padding:18px 5%}.hero{padding-top:24px}.hero h1{letter-spacing:-2px}.tracks{grid-template-columns:1fr}.section-head h2{font-size:20px}.player-inner{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}.now{grid-column:1;grid-row:1}.player-center{grid-column:1/-1;grid-row:2}.player-volume{display:none}.player{padding-left:4%;padding-right:4%}}
 </style>
 </head>
 <body>
