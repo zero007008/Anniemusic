@@ -1,6 +1,7 @@
 import { CHRISTMAS_TRACKS } from "./christmas-tracks.js";
 const API="https://nazriya.cv";
 const CHRISTMAS_VERSION="CHRISTMAS_CHART_2026_V1";
+const audioResolveCache=new Map();
 const C={"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,x-refresh-token","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin"};
 const j=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{"content-type":"application/json; charset=utf-8",...C}});
 const HOME = `<!doctype html>
@@ -303,32 +304,54 @@ async function loadChart() {
     $("#songCount").textContent = allTracks.length;
     setFilter(activeFilter);
     $("#playerStatus").textContent = allTracks.length === 100 ? "Your Christmas Top 100 is ready." : "Loaded " + allTracks.length + " festive tracks.";
+    allTracks.slice(0,5).forEach(track=>{void preResolveTrack(track);});
   } catch (error) {
     $("#tracks").innerHTML = '<div class="empty">Christmas chart could not load. ' + escapeHTML(error.message) + '</div>';
     $("#playerStatus").textContent = "Chart connection unavailable.";
   }
 }
-async function playTrack(track,list,index) {
+let playbackToken=0;
+let currentTrack=null;
+async function preResolveTrack(track) {
+  if (!track || track.audioUrl || track.resolvePromise) return track?.resolvePromise;
+  const query=(track.title||"")+(track.artist?" "+track.artist:"");
+  track.resolvePromise=fetch("/api/resolve?q="+encodeURIComponent(query),{cache:"no-store"})
+    .then(response=>response.json().then(data=>({response,data})))
+    .then(({response,data})=>{if(response.ok&&data.success&&data.audio)track.audioUrl=data.audio;return track;})
+    .catch(()=>track)
+    .finally(()=>{track.resolvePromise=null;});
+  return track.resolvePromise;
+}
+function preResolveNext(list,index) {
+  list.slice(index,index+2).forEach(track=>{void preResolveTrack(track);});
+}
+function playTrack(track,list,index) {
   if (!track) return;
-  queue = list.slice();
-  currentIndex = index;
-  $("#nowTitle").textContent = track.title || "Christmas song";
-  $("#nowArtist").textContent = track.artist || "VELORA";
-  $("#nowCover").textContent = "✦";
-  const query = (track.title || "") + (track.artist ? " " + track.artist : "");
+  const token=++playbackToken;
+  currentTrack=track;
+  queue=list.slice();
+  currentIndex=index;
+  $("#nowTitle").textContent=track.title||"Christmas song";
+  $("#nowArtist").textContent=track.artist||"VELORA";
+  $("#nowCover").textContent="✦";
+  const query=(track.title||"")+(track.artist?" "+track.artist:"");
   audio.pause();
   audio.removeAttribute("src");
-  audio.src = "/api/audio?q=" + encodeURIComponent(query);
+  audio.src=track.audioUrl||("/api/audio?q="+encodeURIComponent(query));
   audio.load();
-  setStatus("Finding your Christmas song…");
-  try {
-    await audio.play();
-    setStatus("Now playing · " + (track.title || "Christmas song"));
-  } catch (error) {
-    $("#togglePlay").textContent = "▶";
-    setStatus("Could not play this track · " + error.message);
-    showToast("This recording is unavailable. Try another song.");
-  }
+  preResolveNext(list,index+1);
+  audio.play().catch(async error=>{
+    if(token!==playbackToken)return;
+    if(track.audioUrl){
+      audio.src="/api/audio?q="+encodeURIComponent(query);
+      audio.load();
+      try{await audio.play();return;}catch(fallbackError){error=fallbackError;}
+    }
+    if(token!==playbackToken)return;
+    $("#togglePlay").textContent="▶";
+    setStatus("Unable to play this recording.");
+    showToast("This recording could not be opened. Try another track.");
+  });
 }
 function setStatus(message) { $("#playerStatus").textContent = message; }
 function moveQueue(step) {
@@ -415,11 +438,11 @@ function syncPlayer() {
 }
 audio.addEventListener("timeupdate",syncPlayer);
 audio.addEventListener("durationchange",syncPlayer);
-audio.addEventListener("playing",syncPlayer);
+audio.addEventListener("playing",()=>{syncPlayer();if(currentTrack)setStatus("Now playing · "+(currentTrack.title||"Christmas song"));});
 audio.addEventListener("pause",syncPlayer);
 audio.addEventListener("ended",() => moveQueue(1));
-audio.addEventListener("waiting",() => setStatus("Buffering your Christmas song…"));
-audio.addEventListener("error",() => { setStatus("Audio source unavailable. Try another track."); syncPlayer(); });
+audio.addEventListener("waiting",syncPlayer);
+audio.addEventListener("error",syncPlayer);
 function makeSnow() {
   const layer = $("#snow");
   for (let i = 0; i < 28; i++) {
@@ -452,4 +475,17 @@ async function seedChristmas(env){
   await env.DB.batch(batch);
   return {count:CHRISTMAS_TRACKS.length,refreshed_at:now,source:"Christmas Top 100"};
 }
-export default {async fetch(req,env){if(req.method==="OPTIONS")return new Response(null,{headers:C});const u=new URL(req.url);try{if(u.pathname==="/"||u.pathname==="/index.html")return new Response(HOME,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store, no-cache, must-revalidate","x-content-type-options":"nosniff","x-frame-options":"DENY","referrer-policy":"strict-origin-when-cross-origin","permissions-policy":"camera=(), microphone=(), geolocation=()"}});if(u.pathname==="/api/health")return j({ok:true,service:"VELORA",database:!!env.DB});if(u.pathname==="/api/search/saved"){const n=Math.min(200,Math.max(1,Number(u.searchParams.get("limit")||100)));const q=(u.searchParams.get("q")||"").trim();const r=q?await env.DB.prepare("SELECT query,track_id AS id,title,artist,duration,thumbnail,source_url AS url,searched_at FROM search_results WHERE query=? ORDER BY searched_at DESC LIMIT ?").bind(q,n).all():await env.DB.prepare("SELECT query,track_id AS id,title,artist,duration,thumbnail,source_url AS url,searched_at FROM search_results ORDER BY searched_at DESC LIMIT ?").bind(n).all();return j({success:true,results:r.results||[]});}if(u.pathname==="/api/trending"){  const n=Math.min(100,Math.max(1,Number(u.searchParams.get("limit")||100)));  let meta=await env.DB.prepare("SELECT refreshed_at,track_count,last_error FROM refresh_state WHERE id=1").first();  if(meta?.last_error!==CHRISTMAS_VERSION||Number(meta?.track_count)!==CHRISTMAS_TRACKS.length){    await seedChristmas(env);    meta=await env.DB.prepare("SELECT refreshed_at,track_count,last_error FROM refresh_state WHERE id=1").first();  }  const r=await env.DB.prepare("SELECT track_id AS id,title,artist,duration,thumbnail,position,updated_at FROM trending_tracks ORDER BY position LIMIT ?").bind(n).all();  const results=r.results||[];  return j({success:true,results,meta:{...meta,source:"christmas-2026",track_count:results.length}});}if(u.pathname==="/api/admin/refresh"&&req.method==="POST"){if(!env.REFRESH_SECRET||req.headers.get("x-refresh-token")!==env.REFRESH_SECRET)return j({success:false,error:"Unauthorized"},401);return j({success:true,...await seedChristmas(env)});}if(u.pathname==="/api/audio"){const q=(u.searchParams.get("q")||"").trim();if(!q)return j({success:false,error:"Missing q"},400);const upstream=await fetch(API+"/api/audio?q="+encodeURIComponent(q),{headers:{"x-api-key":env.NAZRIYA_API_KEY||"","accept":"application/json,audio/*,application/octet-stream"}});const ct=(upstream.headers.get("content-type")||"").toLowerCase();const streamAudioResponse=res=>{const h={...C,"content-type":res.headers.get("content-type")||"audio/mpeg","cache-control":"no-store"};for(const k of ["content-length","content-range","accept-ranges"]) {const v=res.headers.get(k);if(v)h[k]=v;}return new Response(res.body,{status:res.status,headers:h});};if(!upstream.ok){const body=await upstream.text().catch(()=>"");return j({success:false,error:"Nazriya audio request failed",upstream_status:upstream.status,upstream_content_type:ct,upstream_preview:body.slice(0,300)},502);}if(ct.startsWith("audio/")||ct.includes("octet-stream"))return streamAudioResponse(upstream);const rawBody=await upstream.text();let d;try{d=JSON.parse(rawBody);}catch(e){return j({success:false,error:"Nazriya returned an unsupported audio response",upstream_status:upstream.status,upstream_content_type:ct,upstream_preview:rawBody.slice(0,300)},502);}if(d.success===false)return j({success:false,error:d.error||"Nazriya audio request failed"},502);const media=d.audio||d.audio_url||d.stream||d.stream_url||d.url||d.data?.audio||d.data?.audio_url||d.result?.audio||d.result?.audio_url;const mediaUrl=typeof media==="string"?media:(media&&typeof media==="object"?(media.url||media.href||media.link):null);if(!mediaUrl)return j({success:false,error:"Nazriya JSON did not contain an audio URL",response_keys:Object.keys(d||{}),upstream_content_type:ct},502);let target;try{target=new URL(mediaUrl,API);}catch(e){return j({success:false,error:"Nazriya returned an invalid audio URL"},502);}if(!["https:","http:"].includes(target.protocol))return j({success:false,error:"Nazriya returned an unsupported audio URL"},502);const mediaHeaders={};const range=req.headers.get("range");if(range)mediaHeaders.Range=range;const mediaResponse=await fetch(target.href,{headers:mediaHeaders,redirect:"follow"});if(!mediaResponse.ok){const preview=await mediaResponse.text().catch(()=>"");return j({success:false,error:"Audio media host returned HTTP "+mediaResponse.status,media_status:mediaResponse.status,media_preview:preview.slice(0,200)},502);}return streamAudioResponse(mediaResponse);}if(["/api/search","/api/video"].includes(u.pathname)){const q=(u.searchParams.get("q")||"").trim();if(!q)return j({success:false,error:"Missing q"},400);const d=await callProvider(u.pathname+"?q="+encodeURIComponent(q),env);if(u.pathname==="/api/search"){const list=findTrackList(d)||[];if(!list.length)return j({success:false,error:"Search provider returned no recognizable track list. Response keys: "+Object.keys(d||{}).join(",")},502);const searchedAt=new Date().toISOString();const rows=list.slice(0,50).map((t,i)=>{const title=String(t.title||t.name||t.track||t.song||t.videoTitle||"Unknown title").slice(0,500);const id=String(t.id||t.videoId||t.video_id||t.url||title+"-"+i).slice(0,500);const artist=String(Array.isArray(t.artists)?t.artists.join(", "):(t.artist||t.author||t.uploader||t.channel||t.creator||"")).slice(0,500);const duration=String(t.duration||t.length||"").slice(0,100);const thumbnail=String(t.thumbnail||t.image||t.cover||t.artwork||(Array.isArray(t.thumbnails)?(t.thumbnails[t.thumbnails.length-1]?.url||t.thumbnails[t.thumbnails.length-1]||""):"")).slice(0,2000);const sourceUrl=String(t.url||t.link||t.videoUrl||t.watchUrl||"").slice(0,2000);return{t,id,title,artist,duration,thumbnail,sourceUrl};});if(rows.length){await env.DB.batch(rows.map(x=>env.DB.prepare("INSERT INTO search_results(query,track_id,title,artist,duration,thumbnail,source_url,searched_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(query,track_id) DO UPDATE SET title=excluded.title,artist=excluded.artist,duration=excluded.duration,thumbnail=excluded.thumbnail,source_url=excluded.source_url,searched_at=excluded.searched_at").bind(q,x.id,x.title,x.artist,x.duration,x.thumbnail,x.sourceUrl,searchedAt)));}return j({success:true,results:rows.map(x=>({...x.t,title:x.title,id:x.id,artist:x.artist,duration:x.duration,thumbnail:x.thumbnail,url:x.sourceUrl})),saved_count:rows.length});}const media=d.audio||d.audio_url||d.stream||d.stream_url||d.url||d.data?.audio||d.data?.audio_url;const mediaUrl=typeof media==="string"?media:(media&&typeof media==="object"?(media.url||media.href||media.link):null);if(!mediaUrl)return j({success:false,error:"Audio provider returned no playable URL",response_keys:Object.keys(d||{})},502);return j({success:true,title:d.title||d.data?.title||q,audio:mediaUrl});}return j({success:false,error:"Not found"},404);}catch(e){return j({success:false,error:e.message||"Upstream error"},[401,403,429].includes(e.status)?e.status:502);}},async scheduled(_e,env,ctx){ctx.waitUntil(seedChristmas(env).catch(e=>env.DB.prepare("UPDATE refresh_state SET last_error=? WHERE id=1").bind(String(e.message).slice(0,500)).run()));}};
+export default {async fetch(req,env){if(req.method==="OPTIONS")return new Response(null,{headers:C});const u=new URL(req.url);try{if(u.pathname==="/"||u.pathname==="/index.html")return new Response(HOME,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store, no-cache, must-revalidate","x-content-type-options":"nosniff","x-frame-options":"DENY","referrer-policy":"strict-origin-when-cross-origin","permissions-policy":"camera=(), microphone=(), geolocation=()"}});if(u.pathname==="/api/health")return j({ok:true,service:"VELORA",database:!!env.DB});if(u.pathname==="/api/resolve"){
+  const q=(u.searchParams.get("q")||"").trim();
+  if(!q)return j({success:false,error:"Missing q"},400);
+  const cached=audioResolveCache.get(q);
+  if(cached&&cached.expires>Date.now())return j({success:true,audio:cached.url,cached:true});
+  const d=await callProvider("/api/audio?q="+encodeURIComponent(q),env);
+  const media=d.audio||d.audio_url||d.stream||d.stream_url||d.url||d.data?.audio||d.data?.audio_url||d.result?.audio||d.result?.audio_url;
+  const mediaUrl=typeof media==="string"?media:(media&&typeof media==="object"?(media.url||media.href||media.link):null);
+  if(!mediaUrl)return j({success:false,error:"Nazriya returned no playable URL"},502);
+  let target;try{target=new URL(mediaUrl,API);}catch(e){return j({success:false,error:"Invalid media URL"},502);}
+  if(target.protocol!=="https:")return j({success:false,error:"Unsupported media URL"},502);
+  audioResolveCache.set(q,{url:target.href,expires:Date.now()+6*60*1000});
+  return j({success:true,audio:target.href,cached:false});
+}if(u.pathname==="/api/search/saved"){const n=Math.min(200,Math.max(1,Number(u.searchParams.get("limit")||100)));const q=(u.searchParams.get("q")||"").trim();const r=q?await env.DB.prepare("SELECT query,track_id AS id,title,artist,duration,thumbnail,source_url AS url,searched_at FROM search_results WHERE query=? ORDER BY searched_at DESC LIMIT ?").bind(q,n).all():await env.DB.prepare("SELECT query,track_id AS id,title,artist,duration,thumbnail,source_url AS url,searched_at FROM search_results ORDER BY searched_at DESC LIMIT ?").bind(n).all();return j({success:true,results:r.results||[]});}if(u.pathname==="/api/trending"){  const n=Math.min(100,Math.max(1,Number(u.searchParams.get("limit")||100)));  let meta=await env.DB.prepare("SELECT refreshed_at,track_count,last_error FROM refresh_state WHERE id=1").first();  if(meta?.last_error!==CHRISTMAS_VERSION||Number(meta?.track_count)!==CHRISTMAS_TRACKS.length){    await seedChristmas(env);    meta=await env.DB.prepare("SELECT refreshed_at,track_count,last_error FROM refresh_state WHERE id=1").first();  }  const r=await env.DB.prepare("SELECT track_id AS id,title,artist,duration,thumbnail,position,updated_at FROM trending_tracks ORDER BY position LIMIT ?").bind(n).all();  const results=r.results||[];  return j({success:true,results,meta:{...meta,source:"christmas-2026",track_count:results.length}});}if(u.pathname==="/api/admin/refresh"&&req.method==="POST"){if(!env.REFRESH_SECRET||req.headers.get("x-refresh-token")!==env.REFRESH_SECRET)return j({success:false,error:"Unauthorized"},401);return j({success:true,...await seedChristmas(env)});}if(u.pathname==="/api/audio"){const q=(u.searchParams.get("q")||"").trim();if(!q)return j({success:false,error:"Missing q"},400);const upstream=await fetch(API+"/api/audio?q="+encodeURIComponent(q),{headers:{"x-api-key":env.NAZRIYA_API_KEY||"","accept":"application/json,audio/*,application/octet-stream"}});const ct=(upstream.headers.get("content-type")||"").toLowerCase();const streamAudioResponse=res=>{const h={...C,"content-type":res.headers.get("content-type")||"audio/mpeg","cache-control":"no-store"};for(const k of ["content-length","content-range","accept-ranges"]) {const v=res.headers.get(k);if(v)h[k]=v;}return new Response(res.body,{status:res.status,headers:h});};if(!upstream.ok){const body=await upstream.text().catch(()=>"");return j({success:false,error:"Nazriya audio request failed",upstream_status:upstream.status,upstream_content_type:ct,upstream_preview:body.slice(0,300)},502);}if(ct.startsWith("audio/")||ct.includes("octet-stream"))return streamAudioResponse(upstream);const rawBody=await upstream.text();let d;try{d=JSON.parse(rawBody);}catch(e){return j({success:false,error:"Nazriya returned an unsupported audio response",upstream_status:upstream.status,upstream_content_type:ct,upstream_preview:rawBody.slice(0,300)},502);}if(d.success===false)return j({success:false,error:d.error||"Nazriya audio request failed"},502);const media=d.audio||d.audio_url||d.stream||d.stream_url||d.url||d.data?.audio||d.data?.audio_url||d.result?.audio||d.result?.audio_url;const mediaUrl=typeof media==="string"?media:(media&&typeof media==="object"?(media.url||media.href||media.link):null);if(!mediaUrl)return j({success:false,error:"Nazriya JSON did not contain an audio URL",response_keys:Object.keys(d||{}),upstream_content_type:ct},502);let target;try{target=new URL(mediaUrl,API);}catch(e){return j({success:false,error:"Nazriya returned an invalid audio URL"},502);}if(!["https:","http:"].includes(target.protocol))return j({success:false,error:"Nazriya returned an unsupported audio URL"},502);const mediaHeaders={};const range=req.headers.get("range");if(range)mediaHeaders.Range=range;const mediaResponse=await fetch(target.href,{headers:mediaHeaders,redirect:"follow"});if(!mediaResponse.ok){const preview=await mediaResponse.text().catch(()=>"");return j({success:false,error:"Audio media host returned HTTP "+mediaResponse.status,media_status:mediaResponse.status,media_preview:preview.slice(0,200)},502);}return streamAudioResponse(mediaResponse);}if(["/api/search","/api/video"].includes(u.pathname)){const q=(u.searchParams.get("q")||"").trim();if(!q)return j({success:false,error:"Missing q"},400);const d=await callProvider(u.pathname+"?q="+encodeURIComponent(q),env);if(u.pathname==="/api/search"){const list=findTrackList(d)||[];if(!list.length)return j({success:false,error:"Search provider returned no recognizable track list. Response keys: "+Object.keys(d||{}).join(",")},502);const searchedAt=new Date().toISOString();const rows=list.slice(0,50).map((t,i)=>{const title=String(t.title||t.name||t.track||t.song||t.videoTitle||"Unknown title").slice(0,500);const id=String(t.id||t.videoId||t.video_id||t.url||title+"-"+i).slice(0,500);const artist=String(Array.isArray(t.artists)?t.artists.join(", "):(t.artist||t.author||t.uploader||t.channel||t.creator||"")).slice(0,500);const duration=String(t.duration||t.length||"").slice(0,100);const thumbnail=String(t.thumbnail||t.image||t.cover||t.artwork||(Array.isArray(t.thumbnails)?(t.thumbnails[t.thumbnails.length-1]?.url||t.thumbnails[t.thumbnails.length-1]||""):"")).slice(0,2000);const sourceUrl=String(t.url||t.link||t.videoUrl||t.watchUrl||"").slice(0,2000);return{t,id,title,artist,duration,thumbnail,sourceUrl};});if(rows.length){await env.DB.batch(rows.map(x=>env.DB.prepare("INSERT INTO search_results(query,track_id,title,artist,duration,thumbnail,source_url,searched_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(query,track_id) DO UPDATE SET title=excluded.title,artist=excluded.artist,duration=excluded.duration,thumbnail=excluded.thumbnail,source_url=excluded.source_url,searched_at=excluded.searched_at").bind(q,x.id,x.title,x.artist,x.duration,x.thumbnail,x.sourceUrl,searchedAt)));}return j({success:true,results:rows.map(x=>({...x.t,title:x.title,id:x.id,artist:x.artist,duration:x.duration,thumbnail:x.thumbnail,url:x.sourceUrl})),saved_count:rows.length});}const media=d.audio||d.audio_url||d.stream||d.stream_url||d.url||d.data?.audio||d.data?.audio_url;const mediaUrl=typeof media==="string"?media:(media&&typeof media==="object"?(media.url||media.href||media.link):null);if(!mediaUrl)return j({success:false,error:"Audio provider returned no playable URL",response_keys:Object.keys(d||{})},502);return j({success:true,title:d.title||d.data?.title||q,audio:mediaUrl});}return j({success:false,error:"Not found"},404);}catch(e){return j({success:false,error:e.message||"Upstream error"},[401,403,429].includes(e.status)?e.status:502);}},async scheduled(_e,env,ctx){ctx.waitUntil(seedChristmas(env).catch(e=>env.DB.prepare("UPDATE refresh_state SET last_error=? WHERE id=1").bind(String(e.message).slice(0,500)).run()));}};
