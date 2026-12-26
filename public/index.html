@@ -1,1114 +1,436 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090713">
-<title>AnnieMusic</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b16">
+<meta name="description" content="VELORA Christmas Edition — a hundred songs for the most wonderful time of the year.">
+<title>VELORA — Christmas Edition</title>
 <style>
-:root {
-  --bg: #090713;
-  --panel: #151123;
-  --panel2: #1d1730;
-  --purple: #a855f7;
-  --pink: #ec4899;
-  --cyan: #22d3ee;
-  --text: #f8f7ff;
-  --muted: #9992ad;
-  --border: rgba(255,255,255,.09);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 15% 0%, #30134d 0%, transparent 38%),
-    radial-gradient(ellipse at 100% 30%, #102c42 0%, transparent 35%),
-    var(--bg);
-  color: var(--text);
-  font-family: system-ui, sans-serif;
-  padding-bottom: 150px;
-}
-
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  color: inherit;
-}
-
-.app {
-  max-width: 1100px;
-  margin: auto;
-  padding: 22px 18px;
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 28px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 15px;
-  font-size: 23px;
-  background: linear-gradient(135deg, var(--purple), var(--pink));
-  box-shadow: 0 0 25px #a855f766;
-}
-
-.brand h1 {
-  font-size: 22px;
-  letter-spacing: -.8px;
-}
-
-.brand p {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  color: var(--muted);
-  background: #ffffff08;
-  padding: 9px 12px;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #eab308;
-}
-
-.dot.online {
-  background: #22c55e;
-  box-shadow: 0 0 10px #22c55e;
-}
-
-.dot.offline {
-  background: #ef4444;
-}
-
-.hero {
-  padding: 27px;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background: linear-gradient(130deg, #25143cdd, #111827dd);
-  margin-bottom: 24px;
-}
-
-.hero h2 {
-  font-size: clamp(24px, 5vw, 36px);
-  margin-bottom: 8px;
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 20px;
-}
-
-.search {
-  display: flex;
-  gap: 9px;
-}
-
-.search input, .video-input {
-  width: 100%;
-  min-width: 0;
-  padding: 14px 15px;
-  color: white;
-  outline: none;
-  border-radius: 13px;
-  border: 1px solid var(--border);
-  background: #090713aa;
-}
-
-.search input:focus, .video-input:focus {
-  border-color: var(--purple);
-}
-
-.primary {
-  flex-shrink: 0;
-  padding: 0 20px;
-  border-radius: 13px;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--purple), var(--pink));
-}
-
-.primary:disabled {
-  opacity: .5;
-}
-
-.section-title {
-  font-size: 18px;
-  margin: 25px 0 15px;
-}
-
-.tabs {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-}
-
-.tab {
-  white-space: nowrap;
-  padding: 10px 17px;
-  border-radius: 30px;
-  color: var(--muted);
-  background: #ffffff08;
-  border: 1px solid var(--border);
-}
-
-.tab.active {
-  color: white;
-  border-color: #a855f7;
-  background: #a855f72b;
-}
-
-.track-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.track {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px;
-  background: linear-gradient(120deg, #1a1428, #12101c);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-}
-
-.track-art {
-  width: 49px;
-  height: 49px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  font-size: 22px;
-  background: linear-gradient(135deg, #602a86, #173b54);
-}
-
-.track-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.track-info h3 {
-  font-size: 14px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.track-info p {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-.track-actions {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.icon-btn {
-  width: 35px;
-  height: 35px;
-  border-radius: 11px;
-  background: #ffffff0d;
-  color: #d9d1ed;
-  font-size: 16px;
-}
-
-.icon-btn.active {
-  color: #fb7185;
-}
-
-.empty {
-  text-align: center;
-  color: var(--muted);
-  padding: 45px 15px;
-  background: #ffffff06;
-  border: 1px dashed var(--border);
-  border-radius: 18px;
-  line-height: 2;
-}
-
-.video-area {
-  display: none;
-  margin-top: 22px;
-  padding: 18px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-}
-
-.video-area.show {
-  display: block;
-}
-
-.video-area h3 {
-  margin-bottom: 15px;
-}
-
-.video-form {
-  display: flex;
-  gap: 9px;
-}
-
-video {
-  width: 100%;
-  margin-top: 17px;
-  max-height: 420px;
-  border-radius: 14px;
-  background: #000;
-}
-
-.player {
-  position: fixed;
-  z-index: 20;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
-  background: #100c1df2;
-  backdrop-filter: blur(22px);
-  border-top: 1px solid var(--border);
-}
-
-.player-inner {
-  max-width: 1100px;
-  margin: auto;
-}
-
-.player-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.player-art {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  background: linear-gradient(135deg, var(--purple), #164e63);
-}
-
-.now-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.now-info strong {
-  display: block;
-  font-size: 13px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.now-info span {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.player-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.control {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: transparent;
-  font-size: 17px;
-}
-
-.control.play {
-  width: 43px;
-  height: 43px;
-  font-size: 19px;
-  background: linear-gradient(135deg, var(--purple), var(--pink));
-}
-
-.progress-row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 12px;
-  font-size: 10px;
-  color: var(--muted);
-}
-
-input[type="range"] {
-  accent-color: var(--purple);
-  cursor: pointer;
-}
-
-#progress {
-  flex: 1;
-  min-width: 0;
-}
-
-.volume-row {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 8px;
-  margin-top: 7px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-#volume {
-  width: 90px;
-}
-
-.notice {
-  position: fixed;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 50;
-  max-width: 90%;
-  padding: 12px 17px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #241735;
-  font-size: 13px;
-  box-shadow: 0 8px 30px #0008;
-  display: none;
-}
-
-.notice.show {
-  display: block;
-}
-
-.hidden {
-  display: none !important;
-}
-
-@media (max-width: 600px) {
-  .app {
-    padding: 17px 13px;
-  }
-
-  .hero {
-    padding: 20px 16px;
-  }
-
-  .search {
-    flex-direction: column;
-  }
-
-  .search .primary {
-    min-height: 46px;
-  }
-
-  .track-actions {
-    gap: 3px;
-  }
-
-  .icon-btn {
-    width: 31px;
-    height: 31px;
-  }
-
-  .player {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .player-controls {
-    gap: 2px;
-  }
-
-  .volume-row {
-    display: none;
-  }
-}
+:root{color-scheme:dark;--bg:#071711;--panel:#0e241c;--panel2:#142c22;--green:#1e7650;--mint:#a6d7b4;--red:#a82f3d;--red2:#6f1e2c;--gold:#e9c77e;--cream:#fff4df;--muted:#a5b6a8;--line:#ffffff17;--shadow:0 24px 70px #0008}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -5%,#24543b77,transparent 36%),radial-gradient(ellipse at 0 45%,#5b182633,transparent 34%),var(--bg);color:var(--cream);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:132px;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+.snow-layer{pointer-events:none;position:fixed;inset:0;z-index:40;overflow:hidden}
+.snowflake{position:absolute;top:-25px;color:#fff9;text-shadow:0 0 12px #fff9;animation:snowfall linear infinite;will-change:transform}
+@keyframes snowfall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+@keyframes shimmer{0%,100%{opacity:.55;transform:scale(.98)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes glow{0%,100%{box-shadow:0 0 16px #e9c77e22}50%{box-shadow:0 0 36px #e9c77e55}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.lights{height:13px;position:absolute;top:0;left:0;right:0;z-index:3;opacity:.9;background:radial-gradient(circle at 4% 50%,#f4d47c 0 4px,transparent 5px),radial-gradient(circle at 13% 50%,#d94a55 0 4px,transparent 5px),radial-gradient(circle at 22% 50%,#8ac79a 0 4px,transparent 5px),radial-gradient(circle at 31% 50%,#f4d47c 0 4px,transparent 5px),radial-gradient(circle at 40% 50%,#d94a55 0 4px,transparent 5px),radial-gradient(circle at 49% 50%,#8ac79a 0 4px,transparent 5px),radial-gradient(circle at 58% 50%,#f4d47c 0 4px,transparent 5px),radial-gradient(circle at 67% 50%,#d94a55 0 4px,transparent 5px),radial-gradient(circle at 76% 50%,#8ac79a 0 4px,transparent 5px),radial-gradient(circle at 85% 50%,#f4d47c 0 4px,transparent 5px),radial-gradient(circle at 94% 50%,#d94a55 0 4px,transparent 5px)}
+.wrap{max-width:1240px;margin:auto;padding:0 30px}
+header{position:sticky;top:0;z-index:20;background:#071711df;backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#e7c77e,#a82f3d);color:#29180f;font-size:23px;box-shadow:0 7px 25px #d6a34b33}
+.brand-name{font-size:20px;font-weight:900;letter-spacing:2.7px;line-height:1}
+.brand-name span{color:var(--gold)}
+.brand-sub{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:6px}
+.nav-links{display:flex;align-items:center;gap:26px;color:#c0cdbf;font-size:13px}
+.nav-links a:hover,.nav-links button:hover{color:var(--gold)}
+.nav-links button{background:none;border:0;padding:0}
+.season-pill{border:1px solid #d9bb7155;background:#d9bb7114;color:var(--gold);border-radius:99px;padding:8px 13px;font-size:11px;letter-spacing:1px;white-space:nowrap}
+main{padding-top:28px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:420px;border:1px solid #e8c77e35;border-radius:30px;background:linear-gradient(105deg,#102c20f5 0%,#122a20ed 48%,#441b29e8 100%);box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;padding:48px 54px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 42%,#e5bf7333,transparent 30%),radial-gradient(circle at 98% 0,#b73a4a55,transparent 30%),linear-gradient(130deg,transparent 50%,#0002)}
+.hero-copy{position:relative;z-index:2;max-width:650px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:800}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--gold)}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-2.8px;font-weight:500;margin:19px 0 17px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{color:#c0cbbf;max-width:450px;font-size:14px;line-height:1.8}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn-gold,.btn-glass{border-radius:13px;padding:13px 20px;font-weight:800;font-size:12px;letter-spacing:.4px;transition:transform .2s,box-shadow .2s}
+.btn-gold{border:0;background:linear-gradient(130deg,#f2d995,#d7a64e);color:#281b0c;box-shadow:0 9px 26px #d8a84d35}
+.btn-glass{border:1px solid #ffffff35;background:#ffffff0c;color:var(--cream)}
+.btn-gold:hover,.btn-glass:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0004}
+.hero-note{margin-top:18px;color:#aab9a8;font-size:10px;letter-spacing:1px}
+.hero-art{position:relative;min-height:315px;display:grid;place-items:center}
+.album-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#c83f4930;filter:blur(42px);animation:shimmer 5s ease-in-out infinite}
+.album-card{position:relative;width:220px;height:275px;border:1px solid #f2d99577;border-radius:20px;transform:rotate(5deg);background:linear-gradient(155deg,#23543b,#0d211a 55%,#641e2d);box-shadow:0 25px 65px #0008,0 0 35px #e9c77e22;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:float 6s ease-in-out infinite}
+.album-card:before,.album-card:after{content:"";position:absolute;border:1px solid #e9c77e55;border-radius:50%;width:170px;height:170px}
+.album-card:before{top:-75px;right:-60px}.album-card:after{bottom:-100px;left:-70px;width:230px;height:230px}
+.album-star{font-size:52px;color:var(--gold);text-shadow:0 0 24px #f4d58c77}
+.album-title{font-family:Georgia,serif;font-size:22px;text-align:center;line-height:1.1;margin-top:10px}
+.album-caption{font-size:8px;letter-spacing:3px;color:#e8d5a3;margin-top:12px}
+.ornament{position:absolute;border-radius:50%;border:2px solid #f3d58b;background:radial-gradient(circle at 30% 25%,#fff8,#c13c4c 24%,#701d2b 70%);box-shadow:0 10px 25px #0006}
+.ornament.one{width:53px;height:53px;top:26px;right:8%}.ornament.two{width:32px;height:32px;bottom:23px;left:8%;background:radial-gradient(circle at 30% 25%,#fff8,#e5c77a 24%,#94702c 70%)}
+.spark{position:absolute;color:var(--gold);font-size:20px;animation:shimmer 3s infinite}
+.spark.a{top:12%;left:13%}.spark.b{right:4%;bottom:17%;animation-delay:1s}.spark.c{left:2%;bottom:33%;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:19px 0 38px}
+.stat{border:1px solid var(--line);background:linear-gradient(140deg,#ffffff09,#ffffff03);border-radius:17px;padding:16px 19px;display:flex;align-items:center;gap:12px}
+.stat-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#e9c77e18;color:var(--gold);font-size:17px}
+.stat strong{display:block;font-size:16px}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.section{margin:38px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
+.kicker{font-size:9px;letter-spacing:2.5px;color:var(--gold);font-weight:800}
+.section-head h2{font-family:Georgia,serif;font-weight:500;font-size:32px;line-height:1.1;margin:6px 0 0}
+.section-head p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.count{border:1px solid #e9c77e44;border-radius:99px;padding:7px 12px;color:var(--gold);font-size:10px;white-space:nowrap}
+.search-panel{display:flex;gap:10px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:16px;background:#ffffff08;max-width:560px;width:100%}
+.search-panel input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--cream);padding:9px 11px;font-size:13px}
+.search-panel input::placeholder{color:#829486}
+.search-panel button{border:0;border-radius:11px;background:var(--gold);color:#2b1c0d;padding:10px 16px;font-size:11px;font-weight:900}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 18px}
+.filter{border:1px solid var(--line);background:#ffffff08;color:#aebdae;border-radius:99px;padding:8px 13px;font-size:10px;transition:all .2s}
+.filter.active,.filter:hover{border-color:#d8bb7180;background:#d8bb711a;color:var(--gold)}
+.track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.track{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px;border:1px solid transparent;border-radius:15px;background:linear-gradient(100deg,#ffffff08,#ffffff03);transition:background .2s,border-color .2s,transform .2s}
+.track:hover{background:linear-gradient(100deg,#1b4933aa,#ffffff08);border-color:#d9bb713b;transform:translateY(-2px)}
+.rank{width:22px;text-align:center;color:#829587;font-size:11px;font-variant-numeric:tabular-nums}
+.cover{width:49px;height:49px;flex:0 0 49px;border-radius:11px;display:grid;place-items:center;font-size:20px;color:#fff8;box-shadow:inset 0 0 22px #0003}
+.cover.red{background:linear-gradient(145deg,#c14c52,#5e1b2b)}
+.cover.green{background:linear-gradient(145deg,#47845c,#143b2b)}
+.cover.gold{background:linear-gradient(145deg,#c5a05b,#65471f)}
+.cover.ice{background:linear-gradient(145deg,#709d9d,#27444a)}
+.track-info{flex:1;min-width:0}
+.track-info strong,.track-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track-info strong{font-size:12px;font-weight:750;color:#fff7e9}
+.track-info small{font-size:10px;color:#9eae9f;margin-top:4px}
+.track-actions{display:flex;align-items:center;gap:5px}
+.icon-btn{width:32px;height:32px;border:1px solid transparent;border-radius:50%;background:transparent;color:#a8b7a8;font-size:14px;transition:all .2s}
+.icon-btn:hover{color:var(--gold);background:#e9c77e18;border-color:#e9c77e33}
+.icon-btn.fav{color:#f28b92}
+.play-btn{background:#e9c77e;color:#24190c;font-size:12px;font-weight:900}
+.play-btn:hover{background:#ffdfa0;color:#24190c}
+.empty{grid-column:1/-1;text-align:center;padding:35px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:12px}
+.search-results{margin-top:18px}
+.search-results .track-grid{margin-top:12px}
+.featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.feature-card{position:relative;overflow:hidden;min-height:150px;padding:19px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(135deg,#1a4a32,#10271e 70%);transition:transform .25s,border-color .25s}
+.feature-card:nth-child(2){background:linear-gradient(135deg,#672633,#2c1721 75%)}
+.feature-card:nth-child(3){background:linear-gradient(135deg,#6d552c,#2e2818 75%)}
+.feature-card:hover{transform:translateY(-4px);border-color:#e9c77e66}
+.feature-card .big{font-size:29px}.feature-card h3{font-family:Georgia,serif;font-size:21px;font-weight:500;margin:12px 0 4px}.feature-card p{font-size:10px;color:#d1d6c8;margin:0}.feature-card:after{content:"✦";position:absolute;right:15px;bottom:-25px;font-size:100px;color:#ffffff0b}
+.footer{margin:54px 0 20px;padding:24px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#839486;font-size:10px}
+.footer b{color:var(--gold);letter-spacing:2px}
+.player{position:fixed;z-index:30;left:0;right:0;bottom:0;padding:12px 24px calc(12px + env(safe-area-inset-bottom));background:#0a1b14ed;backdrop-filter:blur(24px);border-top:1px solid #e9c77e3b;box-shadow:0 -15px 50px #0008}
+.player-inner{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(150px,1fr) minmax(200px,1.4fr) minmax(100px,1fr);align-items:center;gap:20px}
+.now{display:flex;align-items:center;gap:11px;min-width:0}
+.now-cover{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,#b33b49,#1e6542);font-size:20px;flex:0 0 46px}
+.now-info{min-width:0}.now-info strong,.now-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.now-info strong{font-size:11px}.now-info small{font-size:9px;color:var(--muted);margin-top:3px}
+.player-center{min-width:0}.controls{display:flex;justify-content:center;align-items:center;gap:15px}
+.controls button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#d7e0d2;font-size:14px}
+.controls .main-play{width:38px;height:38px;background:var(--gold);color:#25190c;font-weight:900;font-size:15px;box-shadow:0 0 22px #e9c77e35}
+.timeline{display:flex;align-items:center;gap:8px;margin-top:6px}
+.timeline span{font-size:9px;color:#9bac9c;min-width:27px;font-variant-numeric:tabular-nums}
+.timeline input,.volume input{appearance:none;height:4px;border-radius:8px;background:linear-gradient(90deg,#e9c77e,#6eac7d);outline:0;min-width:0}
+.timeline input{flex:1}
+.timeline input::-webkit-slider-thumb,.volume input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#fff0c4;border:1px solid #d2aa57}
+.volume{display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--gold);font-size:12px}
+.volume input{width:85px}
+#audio{display:none}
+.status-line{font-size:9px;color:#a7b8a5;text-align:center;margin-top:2px;min-height:13px}
+.toast{position:fixed;z-index:60;left:50%;bottom:118px;transform:translateX(-50%);border:1px solid #e9c77e55;border-radius:12px;background:#13291f;padding:11px 15px;color:var(--cream);font-size:11px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(max-width:850px){.hero{padding:38px 34px;min-height:380px}.hero-art{transform:scale(.86)}.nav-links{gap:15px}.wrap{padding:0 22px}}
+@media(max-width:650px){body{padding-bottom:150px}.wrap{padding:0 15px}.nav{height:66px}.brand-mark{width:38px;height:38px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.nav-links{display:none}.season-pill{font-size:9px;padding:7px 10px}.hero{grid-template-columns:1fr;min-height:0;padding:30px 23px 18px;border-radius:23px}.hero h1{font-size:55px}.hero p{font-size:12px}.hero-art{min-height:190px;transform:none;margin-top:2px}.album-card{width:138px;height:170px;border-radius:15px}.album-card:before,.album-card:after{width:120px;height:120px}.album-star{font-size:35px}.album-title{font-size:17px}.album-caption{font-size:6px}.ornament.one{width:37px;height:37px;top:6px;right:14%}.ornament.two{width:24px;height:24px;bottom:10px;left:14%}.stats{gap:7px;margin:13px 0 30px}.stat{padding:11px 9px;gap:7px}.stat-icon{width:29px;height:29px;font-size:13px}.stat strong{font-size:13px}.stat small{font-size:8px}.section{margin:30px 0}.section-head h2{font-size:27px}.section-head p{font-size:10px}.search-panel{max-width:none}.track-grid{grid-template-columns:1fr;gap:6px}.track{padding:9px}.cover{width:45px;height:45px;flex-basis:45px}.featured-grid{grid-template-columns:1fr}.feature-card{min-height:120px}.footer{font-size:9px}.player{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.player-inner{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.now{grid-column:1;grid-row:1}.player-center{grid-column:1/-1;grid-row:2}.volume{display:none}.controls{gap:17px}.timeline{margin-top:2px}.toast{bottom:138px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-
-<div class="notice" id="notice"></div>
-
-<main class="app">
-
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo">♫</div>
-      <div>
-        <h1>AnnieMusic</h1>
-        <p>YOUR PERSONAL MUSIC SPACE</p>
-      </div>
-    </div>
-
-    <div class="status">
-      <span class="dot" id="statusDot"></span>
-      <span id="statusText">Checking...</span>
-    </div>
-  </header>
-
+<div class="lights"></div>
+<div class="snow-layer" id="snow" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <div class="brand-mark">✦</div>
+      <div><div class="brand-name">VELORA<span>®</span></div><div class="brand-sub">YOUR SOUND. YOUR WORLD.</div></div>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#holiday-hits">Holiday Hits</a><a href="#top-100">Top 100</a>
+      <button id="favoritesNav" type="button">♥ Favorites</button>
+    </nav>
+    <span class="season-pill">✧ CHRISTMAS EDITION 2026</span>
+  </div>
+</header>
+<main class="wrap" id="home">
   <section class="hero">
-    <h2>Feel the Music <span style="color:#c084fc">♪</span></h2>
-    <p>Enter a song name or YouTube URL to start listening.</p>
+    <div class="hero-copy">
+      <span class="eyebrow">THE MOST WONDERFUL SOUND OF THE YEAR</span>
+      <h1>Let the<br><em>season</em> sing.</h1>
+      <p>From timeless carols to the biggest festive hits — press play and let a little Christmas magic find its way in.</p>
+      <div class="hero-actions">
+        <button class="btn-gold" id="playCollection" type="button">▶ &nbsp; PLAY CHRISTMAS TOP 100</button>
+        <a class="btn-glass" href="#top-100">Explore the collection &nbsp; ↓</a>
+      </div>
+      <div class="hero-note">A LITTLE MAGIC. A LOT OF MUSIC. ALL SEASON LONG.</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="album-glow"></div><div class="ornament one"></div><div class="ornament two"></div>
+      <span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span>
+      <div class="album-card"><div class="album-star">✦</div><div class="album-title">A Very<br>VELORA<br>Christmas</div><div class="album-caption">THE HOLIDAY COLLECTION</div></div>
+    </div>
+  </section>
 
-    <form class="search" id="searchForm">
-      <input
-        id="searchInput"
-        type="text"
-        placeholder="Song name or YouTube URL..."
-        autocomplete="off"
-        required
-      >
-      <button class="primary" id="searchButton" type="submit">
-        ▶ Play
-      </button>
+  <section class="stats" aria-label="Collection details">
+    <div class="stat"><div class="stat-icon">♫</div><div><strong id="songCount">100</strong><small>Christmas songs</small></div></div>
+    <div class="stat"><div class="stat-icon">❄</div><div><strong>All season</strong><small>Festive favourites</small></div></div>
+    <div class="stat"><div class="stat-icon">✧</div><div><strong>Made to play</strong><small>Your holiday soundtrack</small></div></div>
+  </section>
+
+  <section class="section" id="holiday-hits">
+    <div class="section-head"><div><span class="kicker">HAND-PICKED FOR THE HOLIDAYS</span><h2>Holiday moods</h2><p>Pick a little Christmas feeling.</p></div></div>
+    <div class="featured-grid">
+      <article class="feature-card"><div class="big">🎄</div><h3>Christmas Classics</h3><p>Golden oldies and songs that never get old.</p></article>
+      <article class="feature-card"><div class="big">🎁</div><h3>Modern Holiday Pop</h3><p>Fresh festive energy for your December nights.</p></article>
+      <article class="feature-card"><div class="big">❄</div><h3>Winter & Carols</h3><p>Beautiful melodies for a quieter moment.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="top-100">
+    <div class="section-head">
+      <div><span class="kicker">THE FESTIVE CHART</span><h2>Christmas Top 100</h2><p>One hundred songs. One very merry playlist.</p></div>
+      <span class="count" id="chartCount">100 TRACKS</span>
+    </div>
+    <form class="search-panel" id="searchForm">
+      <span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Find a Christmas song or artist…" autocomplete="off">
+      <button type="submit" id="searchButton">SEARCH</button>
     </form>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all" type="button">All 100</button>
+      <button class="filter" data-filter="classic" type="button">Classics</button>
+      <button class="filter" data-filter="pop" type="button">Holiday Pop</button>
+      <button class="filter" data-filter="classical" type="button">Carols</button>
+      <button class="filter" data-filter="jazz-soul" type="button">Jazz & Soul</button>
+      <button class="filter" data-filter="favorites" type="button">♥ Favorites</button>
+    </div>
+    <div id="searchResults" class="search-results" hidden>
+      <div class="section-head"><div><span class="kicker">YOUR SEARCH</span><h2 id="searchHeading">Search results</h2></div><span class="count" id="searchCount"></span></div>
+      <div class="track-grid" id="searchTracks"></div>
+    </div>
+    <div class="track-grid" id="tracks"><div class="empty">Loading your Christmas soundtrack…</div></div>
   </section>
-
-  <h2 class="section-title">Your Music</h2>
-
-  <nav class="tabs">
-    <button class="tab active" data-tab="library">♫ Library</button>
-    <button class="tab" data-tab="favorites">♥ Favorites</button>
-    <button class="tab" data-tab="playlist">☷ Playlist</button>
-    <button class="tab" data-tab="video">▣ Video</button>
-  </nav>
-
-  <section id="musicSection">
-    <div class="track-list" id="trackList"></div>
-  </section>
-
-  <section class="video-area" id="videoArea">
-    <h3>🎬 Video Player</h3>
-
-    <form class="video-form" id="videoForm">
-      <input
-        class="video-input"
-        id="videoInput"
-        placeholder="YouTube URL or video query..."
-        required
-      >
-      <button class="primary" type="submit">Load</button>
-    </form>
-
-    <video id="videoPlayer" controls playsinline preload="metadata"></video>
-  </section>
-
+  <footer class="footer"><span><b>VELORA</b> &nbsp; YOUR SOUND. YOUR WORLD.</span><span>Made for the magic of Christmas ✦</span></footer>
 </main>
 
 <div class="player">
   <div class="player-inner">
-
-    <div class="player-top">
-      <div class="player-art">♫</div>
-
-      <div class="now-info">
-        <strong id="nowTitle">Nothing playing</strong>
-        <span id="nowSubtitle">Choose a song to begin</span>
-      </div>
-
-      <div class="player-controls">
-        <button class="control" id="prevBtn" title="Previous">⏮</button>
-        <button class="control play" id="playBtn" title="Play">▶</button>
-        <button class="control" id="nextBtn" title="Next">⏭</button>
-      </div>
+    <div class="now"><div class="now-cover" id="nowCover">✦</div><div class="now-info"><strong id="nowTitle">Choose your Christmas song</strong><small id="nowArtist">VELORA HOLIDAY PLAYER</small></div></div>
+    <div class="player-center">
+      <div class="controls"><button id="previous" type="button" aria-label="Previous track">|◀</button><button id="togglePlay" class="main-play" type="button" aria-label="Play">▶</button><button id="next" type="button" aria-label="Next track">▶|</button></div>
+      <div class="timeline"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div>
+      <div class="status-line" id="playerStatus">Ready for a little Christmas magic.</div>
     </div>
-
-    <div class="progress-row">
-      <span id="currentTime">0:00</span>
-      <input type="range" id="progress" min="0" max="100" value="0">
-      <span id="duration">0:00</span>
-    </div>
-
-    <div class="volume-row">
-      <span>🔊 Volume</span>
-      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
-    </div>
-
+    <div class="volume"><span>♫</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume"></div>
+    <audio id="audio" preload="metadata" playsinline></audio>
   </div>
 </div>
-
-<audio id="audioPlayer" preload="metadata"></audio>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
-
-// =====================================
-// AnnieMusic Frontend
-// =====================================
-
-const $ = (id) => document.getElementById(id);
-
-const audio = $("audioPlayer");
-const video = $("videoPlayer");
-
-const STORAGE_KEY = "anniemusic_v2_data";
-
-let tracks = [];
-let favorites = [];
-let playlist = [];
-let currentTrackId = null;
-let activeTab = "library";
-let noticeTimer = null;
-
-// =====================================
-// Local storage
-// =====================================
-
-function loadData() {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "{}"
-    );
-
-    tracks = Array.isArray(saved.tracks) ? saved.tracks : [];
-    favorites = Array.isArray(saved.favorites) ? saved.favorites : [];
-    playlist = Array.isArray(saved.playlist) ? saved.playlist : [];
-
-  } catch (error) {
-    console.error("Storage error:", error);
-    tracks = [];
-    favorites = [];
-    playlist = [];
-  }
-}
-
-function saveData() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      tracks,
-      favorites,
-      playlist
-    }));
-  } catch (error) {
-    showNotice("Unable to save browser data.");
-  }
-}
-
-// =====================================
-// Utilities
-// =====================================
-
-function makeId() {
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2, 8);
-}
+const $ = (selector) => document.querySelector(selector);
+const audio = $("#audio");
+const symbols = ["✦","❄","♫","✧"];
+let allTracks = [];
+let visibleTracks = [];
+let searchTracks = [];
+let queue = [];
+let currentIndex = -1;
+let activeFilter = "all";
+let toastTimer = null;
+let favorites = new Set();
+try { favorites = new Set(JSON.parse(localStorage.getItem("velora:christmas:favorites") || "[]")); } catch (e) {}
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+  return String(value == null ? "" : value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 }
-
+function showToast(message) {
+  const box = $("#toast");
+  box.textContent = message;
+  box.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+}
 function formatTime(seconds) {
-  if (!Number.isFinite(seconds) || seconds < 0) {
-    return "0:00";
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2,"0");
+}
+function coverClass(index) {
+  return ["red","green","gold","ice"][index % 4];
+}
+function trackCard(track,index,source) {
+  const isFav = favorites.has(String(track.id));
+  const title = escapeHTML(track.title || "Untitled");
+  const artist = escapeHTML(track.artist || "Christmas collection");
+  const id = escapeHTML(track.id || "");
+  const rank = track.position || index + 1;
+  return '<article class="track">' +
+    '<span class="rank">' + String(rank).padStart(2,"0") + '</span>' +
+    '<div class="cover ' + coverClass(index) + '">' + symbols[index % symbols.length] + '</div>' +
+    '<div class="track-info"><strong title="' + title + '">' + title + '</strong><small title="' + artist + '">' + artist + '</small></div>' +
+    '<div class="track-actions">' +
+    '<button class="icon-btn ' + (isFav ? "fav" : "") + '" data-action="favorite" data-id="' + id + '" type="button" aria-label="Toggle favorite">' + (isFav ? "♥" : "♡") + '</button>' +
+    '<button class="icon-btn play-btn" data-action="play" data-source="' + source + '" data-index="' + index + '" type="button" aria-label="Play ' + title + '">▶</button>' +
+    '</div></article>';
+}
+function renderTracks(items,target,source) {
+  const box = $(target);
+  if (!items.length) {
+    box.innerHTML = '<div class="empty">No tracks found in this collection.</div>';
+    return;
   }
-
-  const minutes = Math.floor(seconds / 60);
-  const secs = Math.floor(seconds % 60);
-
-  return `${minutes}:${String(secs).padStart(2, "0")}`;
+  box.innerHTML = items.map((track,index) => trackCard(track,index,source)).join("");
 }
-
-function showNotice(message) {
-  const element = $("notice");
-
-  element.textContent = message;
-  element.classList.add("show");
-
-  clearTimeout(noticeTimer);
-
-  noticeTimer = setTimeout(() => {
-    element.classList.remove("show");
-  }, 3000);
+function setFilter(filter) {
+  activeFilter = filter;
+  document.querySelectorAll(".filter").forEach(button => button.classList.toggle("active",button.dataset.filter === filter));
+  let list = allTracks;
+  if (filter === "favorites") list = allTracks.filter(track => favorites.has(String(track.id)));
+  else if (filter === "jazz-soul") list = allTracks.filter(track => ["jazz","soul","r&b","hip-hop","rock"].includes(track.category));
+  else if (filter !== "all") list = allTracks.filter(track => track.category === filter);
+  visibleTracks = list;
+  renderTracks(visibleTracks,"#tracks","chart");
+  $("#chartCount").textContent = list.length + (list.length === 1 ? " TRACK" : " TRACKS");
 }
-
-function getCurrentTrack() {
-  return tracks.find(track => track.id === currentTrackId) || null;
+function saveFavorites() {
+  try { localStorage.setItem("velora:christmas:favorites",JSON.stringify(Array.from(favorites))); } catch (e) {}
 }
-
-function getStreamURL(query, type = "audio") {
-  const params = new URLSearchParams({
-    url: query,
-    type
-  });
-
-  return `/api/music/download?${params.toString()}`;
-}
-
-// =====================================
-// API status
-// =====================================
-
-async function checkAPI() {
-  const dot = $("statusDot");
-  const label = $("statusText");
-
+async function loadChart() {
   try {
-    const response = await fetch("/api/status", {
-      cache: "no-store"
-    });
-
+    const response = await fetch("/api/trending?limit=100",{cache:"no-store"});
     const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error("API unavailable");
-    }
-
-    dot.className = "dot online";
-    label.textContent = "API Online";
-
+    if (!response.ok || !data.success) throw new Error(data.error || "Chart unavailable");
+    allTracks = Array.isArray(data.results) ? data.results : [];
+    $("#songCount").textContent = allTracks.length;
+    setFilter(activeFilter);
+    $("#playerStatus").textContent = allTracks.length === 100 ? "Your Christmas Top 100 is ready." : "Loaded " + allTracks.length + " festive tracks.";
   } catch (error) {
-    dot.className = "dot offline";
-    label.textContent = "API Offline";
-    console.error("API status:", error);
+    $("#tracks").innerHTML = '<div class="empty">Christmas chart could not load. ' + escapeHTML(error.message) + '</div>';
+    $("#playerStatus").textContent = "Chart connection unavailable.";
   }
 }
-
-// =====================================
-// Track management
-// =====================================
-
-function addTrack(query) {
-  const existing = tracks.find(
-    track => track.query.toLowerCase() === query.toLowerCase()
-  );
-
-  if (existing) {
-    return existing;
-  }
-
-  const track = {
-    id: makeId(),
-    title: query,
-    query,
-    addedAt: Date.now()
-  };
-
-  tracks.unshift(track);
-  saveData();
-
-  return track;
-}
-
-function toggleFavorite(id) {
-  if (favorites.includes(id)) {
-    favorites = favorites.filter(item => item !== id);
-    showNotice("Removed from Favorites");
-  } else {
-    favorites.push(id);
-    showNotice("Added to Favorites ♥");
-  }
-
-  saveData();
-  renderList();
-}
-
-function togglePlaylist(id) {
-  if (playlist.includes(id)) {
-    playlist = playlist.filter(item => item !== id);
-    showNotice("Removed from Playlist");
-  } else {
-    playlist.push(id);
-    showNotice("Added to Playlist");
-  }
-
-  saveData();
-  renderList();
-}
-
-// =====================================
-// Render library
-// =====================================
-
-function getVisibleTracks() {
-  if (activeTab === "favorites") {
-    return tracks.filter(track => favorites.includes(track.id));
-  }
-
-  if (activeTab === "playlist") {
-    return tracks.filter(track => playlist.includes(track.id));
-  }
-
-  return tracks;
-}
-
-function renderList() {
-  const list = $("trackList");
-  const visible = getVisibleTracks();
-
-  if (activeTab === "video") {
-    $("musicSection").classList.add("hidden");
-    $("videoArea").classList.add("show");
-    return;
-  }
-
-  $("musicSection").classList.remove("hidden");
-  $("videoArea").classList.remove("show");
-
-  if (!visible.length) {
-    list.innerHTML = `
-      <div class="empty">
-        <div style="font-size:35px">♫</div>
-        <strong>No music here yet</strong>
-        <div>Enter a song name above to start.</div>
-      </div>
-    `;
-    return;
-  }
-
-  list.innerHTML = visible.map(track => {
-    const isFavorite = favorites.includes(track.id);
-    const isInPlaylist = playlist.includes(track.id);
-    const isPlaying = currentTrackId === track.id;
-
-    return `
-      <article class="track">
-        <div class="track-art">${isPlaying ? "🎵" : "♫"}</div>
-
-        <div class="track-info">
-          <h3>${escapeHTML(track.title)}</h3>
-          <p>${isPlaying ? "NOW PLAYING" : "AnnieMusic Library"}</p>
-        </div>
-
-        <div class="track-actions">
-          <button
-            class="icon-btn ${isFavorite ? "active" : ""}"
-            onclick="toggleFavorite('${track.id}')"
-            title="Favorite"
-          >♥</button>
-
-          <button
-            class="icon-btn ${isInPlaylist ? "active" : ""}"
-            onclick="togglePlaylist('${track.id}')"
-            title="Playlist"
-          >☷</button>
-
-          <button
-            class="icon-btn"
-            onclick="playById('${track.id}')"
-            title="Play"
-          >▶</button>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
-// =====================================
-// Playback
-// =====================================
-
-async function playTrack(id) {
-  const track = tracks.find(item => item.id === id);
-
-  if (!track) {
-    showNotice("Track not found");
-    return;
-  }
-
-  currentTrackId = id;
-
-  video.pause();
-
-  $("nowTitle").textContent = track.title;
-  $("nowSubtitle").textContent = "AnnieMusic Streaming";
-  $("playBtn").textContent = "Ⅱ";
-
-  audio.src = getStreamURL(track.query, "audio");
+async function playTrack(track,list,index) {
+  if (!track) return;
+  queue = list.slice();
+  currentIndex = index;
+  $("#nowTitle").textContent = track.title || "Christmas song";
+  $("#nowArtist").textContent = track.artist || "VELORA";
+  $("#nowCover").textContent = "✦";
+  const query = (track.title || "") + (track.artist ? " " + track.artist : "");
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.src = "/api/audio?q=" + encodeURIComponent(query);
   audio.load();
-
-  renderList();
-
+  setStatus("Finding your Christmas song…");
   try {
     await audio.play();
+    setStatus("Now playing · " + (track.title || "Christmas song"));
   } catch (error) {
-    console.error("Playback error:", error);
-    $("playBtn").textContent = "▶";
-    showNotice("Playback failed. Check API or media format.");
+    $("#togglePlay").textContent = "▶";
+    setStatus("Could not play this track · " + error.message);
+    showToast("This recording is unavailable. Try another song.");
   }
 }
-
-function playById(id) {
-  playTrack(id);
+function setStatus(message) { $("#playerStatus").textContent = message; }
+function moveQueue(step) {
+  if (!queue.length) return;
+  const nextIndex = currentIndex + step;
+  if (nextIndex < 0 || nextIndex >= queue.length) return;
+  playTrack(queue[nextIndex],queue,nextIndex);
 }
-
-function togglePlay() {
-  if (!audio.src) {
-    showNotice("Choose a song first");
-    return;
+document.addEventListener("click",event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const action = button.dataset.action;
+  if (action === "favorite") {
+    const id = String(button.dataset.id);
+    if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+    saveFavorites();
+    setFilter(activeFilter);
+    if (searchTracks.length) renderTracks(searchTracks,"#searchTracks","search");
+    showToast(favorites.has(id) ? "Added to your favourites ♥" : "Removed from favourites");
   }
-
-  if (audio.paused) {
-    audio.play().catch(error => {
-      console.error(error);
-      showNotice("Unable to play audio");
-    });
-  } else {
-    audio.pause();
+  if (action === "play") {
+    const source = button.dataset.source;
+    const index = Number(button.dataset.index);
+    const list = source === "search" ? searchTracks : visibleTracks;
+    if (list[index]) playTrack(list[index],list,index);
   }
-}
-
-function playNext() {
-  const list = activeTab === "playlist"
-    ? getVisibleTracks()
-    : tracks;
-
-  if (!list.length) {
-    showNotice("No next song");
-    return;
-  }
-
-  const index = list.findIndex(
-    track => track.id === currentTrackId
-  );
-
-  const next = list[(index + 1 + list.length) % list.length];
-
-  playTrack(next.id);
-}
-
-function playPrevious() {
-  const list = activeTab === "playlist"
-    ? getVisibleTracks()
-    : tracks;
-
-  if (!list.length) {
-    showNotice("No previous song");
-    return;
-  }
-
-  const index = list.findIndex(
-    track => track.id === currentTrackId
-  );
-
-  const previous = list[
-    (index <= 0 ? list.length - 1 : index - 1)
-  ];
-
-  playTrack(previous.id);
-}
-
-// =====================================
-// Search / play
-// =====================================
-
-$("searchForm").addEventListener("submit", async event => {
+});
+$("#filters").addEventListener("click",event => {
+  const button = event.target.closest("button[data-filter]");
+  if (button) setFilter(button.dataset.filter);
+});
+$("#searchForm").addEventListener("submit",async event => {
   event.preventDefault();
-
-  const input = $("searchInput");
-  const button = $("searchButton");
-  const query = input.value.trim();
-
-  if (!query) {
-    showNotice("Enter a song name or URL");
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Loading...";
-
+  const query = $("#query").value.trim();
+  if (!query) return;
+  $("#searchButton").disabled = true;
+  $("#searchButton").textContent = "…";
+  $("#searchResults").hidden = false;
+  $("#searchHeading").textContent = query;
+  $("#searchCount").textContent = "SEARCHING";
+  $("#searchTracks").innerHTML = '<div class="empty">Finding festive tracks…</div>';
   try {
-    const response = await fetch("/api/status");
-
-    if (!response.ok) {
-      throw new Error("Backend unavailable");
-    }
-
-    const status = await response.json();
-
-    if (!status.success) {
-      throw new Error("Annie API unavailable");
-    }
-
-    const track = addTrack(query);
-
-    activeTab = "library";
-    updateTabs();
-    renderList();
-
-    await playTrack(track.id);
-
-    input.value = "";
-
+    const response = await fetch("/api/search?q=" + encodeURIComponent(query),{cache:"no-store"});
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.error || "Search failed");
+    searchTracks = Array.isArray(data.results) ? data.results : [];
+    $("#searchCount").textContent = searchTracks.length + " RESULTS";
+    renderTracks(searchTracks,"#searchTracks","search");
   } catch (error) {
-    console.error(error);
-    showNotice(error.message || "Search failed");
+    searchTracks = [];
+    $("#searchCount").textContent = "UNAVAILABLE";
+    $("#searchTracks").innerHTML = '<div class="empty">' + escapeHTML(error.message) + '</div>';
   } finally {
-    button.disabled = false;
-    button.textContent = "▶ Play";
+    $("#searchButton").disabled = false;
+    $("#searchButton").textContent = "SEARCH";
   }
 });
-
-// =====================================
-// Tabs
-// =====================================
-
-function updateTabs() {
-  document.querySelectorAll(".tab").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.tab === activeTab
-    );
-  });
+$("#favoritesNav").addEventListener("click",() => {
+  setFilter("favorites");
+  location.hash = "top-100";
+});
+$("#playCollection").addEventListener("click",() => {
+  if (allTracks.length) playTrack(allTracks[0],allTracks,0);
+  else showToast("Christmas chart is still loading.");
+});
+$("#togglePlay").addEventListener("click",() => {
+  if (!audio.src) { showToast("Choose a song first."); return; }
+  if (audio.paused) audio.play().catch(() => setStatus("Tap play again to resume."));
+  else audio.pause();
+});
+$("#previous").addEventListener("click",() => moveQueue(-1));
+$("#next").addEventListener("click",() => moveQueue(1));
+$("#seek").addEventListener("input",() => {
+  if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = Number($("#seek").value) / 1000 * audio.duration;
+});
+$("#volume").addEventListener("input",() => { audio.volume = Number($("#volume").value); });
+audio.volume = 0.85;
+function syncPlayer() {
+  $("#currentTime").textContent = formatTime(audio.currentTime);
+  $("#duration").textContent = formatTime(audio.duration);
+  $("#seek").value = audio.duration ? Math.round(audio.currentTime / audio.duration * 1000) : 0;
+  $("#togglePlay").textContent = audio.paused ? "▶" : "Ⅱ";
+  $("#togglePlay").setAttribute("aria-label",audio.paused ? "Play" : "Pause");
 }
-
-document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click", () => {
-    activeTab = button.dataset.tab;
-    updateTabs();
-    renderList();
-  });
-});
-
-// =====================================
-// Video
-// =====================================
-
-$("videoForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const query = $("videoInput").value.trim();
-
-  if (!query) {
-    showNotice("Enter a video URL or query");
-    return;
+audio.addEventListener("timeupdate",syncPlayer);
+audio.addEventListener("durationchange",syncPlayer);
+audio.addEventListener("playing",syncPlayer);
+audio.addEventListener("pause",syncPlayer);
+audio.addEventListener("ended",() => moveQueue(1));
+audio.addEventListener("waiting",() => setStatus("Buffering your Christmas song…"));
+audio.addEventListener("error",() => { setStatus("Audio source unavailable. Try another track."); syncPlayer(); });
+function makeSnow() {
+  const layer = $("#snow");
+  for (let i = 0; i < 28; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = i % 4 === 0 ? "✧" : "❄";
+    flake.style.left = (Math.random() * 100) + "%";
+    flake.style.opacity = String(0.25 + Math.random() * 0.55);
+    flake.style.fontSize = (7 + Math.random() * 11) + "px";
+    flake.style.animationDuration = (12 + Math.random() * 18) + "s";
+    flake.style.animationDelay = (-Math.random() * 25) + "s";
+    layer.appendChild(flake);
   }
-
-  audio.pause();
-
-  video.src = getStreamURL(query, "video");
-  video.load();
-
-  try {
-    await video.play();
-    showNotice("Video started");
-  } catch (error) {
-    console.error("Video error:", error);
-    showNotice("Video could not start. Check the video URL.");
-  }
-});
-
-video.addEventListener("error", () => {
-  showNotice("Video playback error");
-});
-
-// =====================================
-// Player controls
-// =====================================
-
-$("playBtn").addEventListener("click", togglePlay);
-$("nextBtn").addEventListener("click", playNext);
-$("prevBtn").addEventListener("click", playPrevious);
-
-audio.addEventListener("play", () => {
-  $("playBtn").textContent = "Ⅱ";
-});
-
-audio.addEventListener("pause", () => {
-  $("playBtn").textContent = "▶";
-});
-
-audio.addEventListener("ended", playNext);
-
-audio.addEventListener("timeupdate", () => {
-  $("currentTime").textContent = formatTime(audio.currentTime);
-
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    $("duration").textContent = formatTime(audio.duration);
-
-    $("progress").value =
-      (audio.currentTime / audio.duration) * 100;
-  }
-});
-
-audio.addEventListener("loadedmetadata", () => {
-  $("duration").textContent = formatTime(audio.duration);
-});
-
-audio.addEventListener("error", () => {
-  $("playBtn").textContent = "▶";
-
-  const code = audio.error ? audio.error.code : 0;
-
-  console.error("Audio error code:", code);
-
-  showNotice(
-    "Audio error. Check API response and media format."
-  );
-});
-
-$("progress").addEventListener("input", event => {
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    audio.currentTime =
-      (Number(event.target.value) / 100) * audio.duration;
-  }
-});
-
-$("volume").addEventListener("input", event => {
-  audio.volume = Number(event.target.value);
-});
-
-audio.volume = 0.8;
-
-// =====================================
-// Initial setup
-// =====================================
-
-loadData();
-renderList();
-checkAPI();
-
-setInterval(checkAPI, 60000);
+}
+makeSnow();
+loadChart();
 </script>
-
 </body>
 </html>
