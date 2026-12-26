@@ -208,22 +208,67 @@ header{background:#fffaf5d9;border-bottom:1px solid #5b3a5b18;box-shadow:0 8px 3
 @media(max-width:650px){.hero{background:linear-gradient(145deg,#fffdf9,#fff0f5 58%,#f0ebff)}.feature-card,.feature-card:nth-child(2),.feature-card:nth-child(3){min-height:122px}.player{background:#fffaf5f5}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}.mini-wave i{animation:none!important}}
 
+
+/* VELORA editorial art direction */
+:root{color-scheme:light;--bg:#faf8f5;--cream:#302a35;--muted:#817986;--line:#e9e2e9;--gold:#b77c83;--shadow:0 18px 55px #3b2a3d12}
+body{background:#faf8f5;color:#302a35}.lights,.snow-layer{display:none!important}
+header{background:#faf8f5ed;border-bottom:1px solid #e9e2e9;box-shadow:none}
+.brand-mark{background:#302a35;color:#fff}.brand-name{color:#302a35}.brand-name span{color:#d65d87}
+.nav-links{color:#655e69}.season-pill{background:#fff1f5;color:#a74c70;border-color:#e6c8d5}
+.hero{background:linear-gradient(112deg,#fff 0%,#fff5f6 55%,#f0ecf8 100%);border:1px solid #eee3e9;box-shadow:0 18px 55px #3b2a3d12}
+.hero h1{color:#302a35}.hero h1 em{color:#c65d84}.hero p{color:#766e7a}.eyebrow,.kicker{color:#b45479}
+.btn-gold{background:#302a35;color:#fff;box-shadow:0 8px 20px #302a3520}.btn-gold:hover{background:#c3547e}
+.btn-glass{background:#ffffffb8;border:1px solid #ded4df;color:#554b5a}
+.record-sleeve{position:relative;width:300px;height:300px;border-radius:5px;background:linear-gradient(145deg,#e88eaa,#c16b9a 45%,#7866a7);box-shadow:0 25px 55px #6b456b30;display:flex;align-items:center;overflow:visible;isolation:isolate}
+.record-sleeve:before{content:"";position:absolute;inset:14px;border:1px solid #ffffff6b;pointer-events:none}
+.sleeve-label{position:relative;z-index:2;padding:25px;color:#fff;width:65%;display:flex;flex-direction:column;align-items:flex-start}
+.sleeve-label span{font-size:10px;letter-spacing:3px;font-weight:800}.sleeve-label strong{font:500 28px/1.05 Georgia,serif;margin-top:28px}
+.sleeve-label small{font-size:8px;letter-spacing:1.7px;margin-top:18px;color:#fffc}
+.vinyl{position:absolute;z-index:1;right:-48px;width:205px;height:205px;border-radius:50%;background:repeating-radial-gradient(circle,#27242d 0 2px,#37323d 3px 4px,#24212a 5px 7px);box-shadow:0 12px 28px #27212b55;display:grid;place-items:center}
+.vinyl:before{content:"";position:absolute;width:74px;height:74px;border-radius:50%;background:#d98aa8;border:5px solid #302b35}
+.vinyl-label{position:relative;z-index:2;color:#fff;font:700 20px Georgia,serif}
+.album-glow,.ornament,.spark,.album-star,.album-card{display:none!important}
+.stats{gap:12px}.stat{background:#fff;border:1px solid #e9e2e9;box-shadow:0 5px 18px #392b3d06}.stat-icon{background:#f8e9ef;color:#b65379}
+.section-head h2{color:#302a35}.section-head p{color:#817986}
+.search-panel{background:#fff;border:1px solid #e6dfe7;box-shadow:0 5px 18px #392b3d06}.search-panel input{color:#302a35}
+.search-panel button,.play-btn,.controls .main-play{background:#302a35;color:#fff}
+.filter{background:#fff;color:#766d79;border-color:#e6dfe7}.filter.active,.filter:hover{background:#fff0f5;color:#a84e72;border-color:#d9a8bc}
+.track{background:#fff;border-color:#eee8ee;box-shadow:none}.track:hover{background:#fff9fb;border-color:#e3c3d1;box-shadow:0 8px 20px #392b3d0b}
+.rank{color:#a49aa6}.track-info strong{color:#342d38}.track-info small{color:#918794}
+.cover{font:600 11px Georgia,serif;color:#fff;letter-spacing:1px}
+.cover.red{background:linear-gradient(145deg,#dc829b,#a94c70)}.cover.green{background:linear-gradient(145deg,#8eb7a5,#477d69)}.cover.gold{background:linear-gradient(145deg,#d9b67e,#a47a43)}.cover.ice{background:linear-gradient(145deg,#a7a0c6,#71678f)}
+.icon-btn{color:#958a98}.icon-btn:hover{color:#b54f77;background:#fff0f5;border-color:#f0d6e0}.icon-btn.fav{color:#d65d87}
+.feature-card,.feature-card:nth-child(2),.feature-card:nth-child(3){background:#fff;border-color:#e8e0e8;box-shadow:none}
+.feature-card:nth-child(2){background:#fff7fa}.feature-card:nth-child(3){background:#f6f4fb}
+.feature-card h3{color:#382f3b}.feature-card p{color:#817885}.feature-card .big{color:#b85b7f}
+.player{background:#fffdfbf2;border-top:1px solid #e9e1e9;box-shadow:0 -12px 38px #392b3d13}
+.now-cover{background:#302a35;color:#fff}.now-info strong{color:#342d38}.now-info small{color:#918794}
+.controls button{color:#6d6471}.controls .main-play{background:#302a35;color:#fff}
+.timeline span,.status-line{color:#938995}.toast{background:#fff;color:#443946;border-color:#e6d3dd}
+.reveal{opacity:1!important;transform:none!important}
+@media(max-width:650px){
+ .record-sleeve{width:235px;height:190px}.sleeve-label{padding:18px}.sleeve-label strong{font-size:23px;margin-top:14px}.sleeve-label small{margin-top:10px}
+ .vinyl{width:150px;height:150px;right:-25px}.vinyl:before{width:57px;height:57px}
+ .track-grid{grid-template-columns:minmax(0,1fr)!important}
+ .track{padding:9px 8px;gap:8px}.rank{width:19px;flex-basis:19px}.cover{width:42px;height:42px;flex-basis:42px}
+ .track-info strong{font-size:11px}.track-info small{font-size:9px}.track-actions{gap:2px}.icon-btn{width:29px;height:29px}
+}
+@media(prefers-reduced-motion:reduce){.mini-wave i{animation:none!important}}
+
 </style>
 </head>
 <body>
-<div class="lights"></div>
-<div class="snow-layer" id="snow" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#">
-      <div class="brand-mark">✦</div>
+      <div class="brand-mark">V</div>
       <div><div class="brand-name">VELORA<span>®</span></div><div class="brand-sub">YOUR SOUND. YOUR WORLD.</div></div>
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#home">Home</a><a href="#holiday-hits">Holiday Hits</a><a href="#top-100">Top 100</a>
       <button id="favoritesNav" type="button">♥ Favorites</button>
     </nav>
-    <span class="season-pill">✧ CHRISTMAS EDITION 2026</span>
+    <span class="season-pill">CHRISTMAS EDITION 2026</span>
   </div>
 </header>
 <main class="wrap" id="home">
@@ -239,24 +284,22 @@ header{background:#fffaf5d9;border-bottom:1px solid #5b3a5b18;box-shadow:0 8px 3
       <div class="hero-note">A LITTLE MAGIC. A LOT OF MUSIC. ALL SEASON LONG.</div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="album-glow"></div><div class="ornament one"></div><div class="ornament two"></div>
-      <span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span>
-      <div class="album-card"><div class="album-star">✦</div><div class="album-title">A Very<br>VELORA<br>Christmas</div><div class="album-caption">THE HOLIDAY COLLECTION</div></div>
+      <div class="record-sleeve"><div class="sleeve-label"><span>VELORA RECORDS</span><strong>Christmas<br>Collection</strong><small>2026 / VOL. 01</small></div><div class="vinyl"><div class="vinyl-label">V</div></div></div>
     </div>
   </section>
 
   <section class="stats" aria-label="Collection details">
-    <div class="stat"><div class="stat-icon">♫</div><div><strong id="songCount">100</strong><small>Christmas songs</small></div></div>
-    <div class="stat"><div class="stat-icon">❄</div><div><strong>All season</strong><small>Festive favourites</small></div></div>
-    <div class="stat"><div class="stat-icon">✧</div><div><strong>Made to play</strong><small>Your holiday soundtrack</small></div></div>
+    <div class="stat"><div class="stat-icon">100</div><div><strong id="songCount">100</strong><small>Christmas songs</small></div></div>
+    <div class="stat"><div class="stat-icon">24/7</div><div><strong>All season</strong><small>Festive favourites</small></div></div>
+    <div class="stat"><div class="stat-icon">PLAY</div><div><strong>Made to play</strong><small>Your holiday soundtrack</small></div></div>
   </section>
 
   <section class="section" id="holiday-hits">
     <div class="section-head"><div><span class="kicker">HAND-PICKED FOR THE HOLIDAYS</span><h2>Holiday moods</h2><p>Pick a little Christmas feeling.</p></div></div>
     <div class="featured-grid">
-      <article class="feature-card"><div class="big">🎄</div><h3>Christmas Classics</h3><p>Golden oldies and songs that never get old.</p></article>
-      <article class="feature-card"><div class="big">🎁</div><h3>Modern Holiday Pop</h3><p>Fresh festive energy for your December nights.</p></article>
-      <article class="feature-card"><div class="big">❄</div><h3>Winter & Carols</h3><p>Beautiful melodies for a quieter moment.</p></article>
+      <article class="feature-card"><div class="big">01 / CLASSICS</div><h3>Christmas Classics</h3><p>Golden oldies and songs that never get old.</p></article>
+      <article class="feature-card"><div class="big">02 / POP</div><h3>Modern Holiday Pop</h3><p>Fresh festive energy for your December nights.</p></article>
+      <article class="feature-card"><div class="big">03 / CAROLS</div><h3>Winter & Carols</h3><p>Beautiful melodies for a quieter moment.</p></article>
     </div>
   </section>
 
@@ -283,12 +326,12 @@ header{background:#fffaf5d9;border-bottom:1px solid #5b3a5b18;box-shadow:0 8px 3
     </div>
     <div class="track-grid" id="tracks"><div class="empty">Loading your Christmas soundtrack…</div></div>
   </section>
-  <footer class="footer"><span><b>VELORA</b> &nbsp; YOUR SOUND. YOUR WORLD.</span><span>Made for the magic of Christmas ✦</span></footer>
+  <footer class="footer"><span><b>VELORA</b> &nbsp; YOUR SOUND. YOUR WORLD.</span><span>Made for the season.</span></footer>
 </main>
 
 <div class="player">
   <div class="player-inner">
-    <div class="now"><div class="now-cover" id="nowCover" aria-hidden="true">✦<span class="mini-wave"><i></i><i></i><i></i><i></i></span></div><div class="now-info"><strong id="nowTitle">Choose your Christmas song</strong><small id="nowArtist">VELORA HOLIDAY PLAYER</small></div></div>
+    <div class="now"><div class="now-cover" id="nowCover" aria-hidden="true"><span class="mini-wave"><i></i><i></i><i></i><i></i></span></div><div class="now-info"><strong id="nowTitle">Choose your Christmas song</strong><small id="nowArtist">VELORA HOLIDAY PLAYER</small></div></div>
     <div class="player-center">
       <div class="controls"><button id="previous" type="button" aria-label="Previous track">|◀</button><button id="togglePlay" class="main-play" type="button" aria-label="Play">▶</button><button id="next" type="button" aria-label="Next track">▶|</button></div>
       <div class="timeline"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div>
@@ -304,7 +347,6 @@ header{background:#fffaf5d9;border-bottom:1px solid #5b3a5b18;box-shadow:0 8px 3
 "use strict";
 const $ = (selector) => document.querySelector(selector);
 const audio = $("#audio");
-const symbols = ["✦","❄","♫","✧"];
 let allTracks = [];
 let visibleTracks = [];
 let searchTracks = [];
@@ -340,7 +382,7 @@ function trackCard(track,index,source) {
   const rank = track.position || index + 1;
   return '<article class="track">' +
     '<span class="rank">' + String(rank).padStart(2,"0") + '</span>' +
-    '<div class="cover ' + coverClass(index) + '">' + symbols[index % symbols.length] + '</div>' +
+    '<div class="cover ' + coverClass(index) + '"><span>' + String(rank).padStart(2,"0") + '</span></div>' +
     '<div class="track-info"><strong title="' + title + '">' + title + '</strong><small title="' + artist + '">' + artist + '</small></div>' +
     '<div class="track-actions">' +
     '<button class="icon-btn ' + (isFav ? "fav" : "") + '" data-action="favorite" data-id="' + id + '" type="button" aria-label="Toggle favorite">' + (isFav ? "♥" : "♡") + '</button>' +
@@ -378,7 +420,6 @@ async function loadChart() {
     $("#songCount").textContent = allTracks.length;
     setFilter(activeFilter);
     $("#playerStatus").textContent = allTracks.length === 100 ? "Your Christmas Top 100 is ready." : "Loaded " + allTracks.length + " festive tracks.";
-    allTracks.slice(0,5).forEach(track=>{void preResolveTrack(track);});
   } catch (error) {
     $("#tracks").innerHTML = '<div class="empty">Christmas chart could not load. ' + escapeHTML(error.message) + '</div>';
     $("#playerStatus").textContent = "Chart connection unavailable.";
@@ -386,46 +427,30 @@ async function loadChart() {
 }
 let playbackToken=0;
 let currentTrack=null;
-async function preResolveTrack(track) {
-  if (!track || track.audioUrl || track.resolvePromise) return track?.resolvePromise;
-  const query=(track.title||"")+(track.artist?" "+track.artist:"");
-  track.resolvePromise=fetch("/api/resolve?q="+encodeURIComponent(query),{cache:"no-store"})
-    .then(response=>response.json().then(data=>({response,data})))
-    .then(({response,data})=>{if(response.ok&&data.success&&data.audio)track.audioUrl=data.audio;return track;})
-    .catch(()=>track)
-    .finally(()=>{track.resolvePromise=null;});
-  return track.resolvePromise;
-}
-function preResolveNext(list,index) {
-  list.slice(index,index+2).forEach(track=>{void preResolveTrack(track);});
-}
+let activeAudioFailure=null;
 function playTrack(track,list,index) {
   if (!track) return;
   const token=++playbackToken;
-  currentTrack=track;
-  queue=list.slice();
-  currentIndex=index;
+  currentTrack=track; queue=list.slice(); currentIndex=index;
   $("#nowTitle").textContent=track.title||"Christmas song";
   $("#nowArtist").textContent=track.artist||"VELORA";
-  $("#nowCover").textContent="✦";
-  const query=(track.title||"")+(track.artist?" "+track.artist:"");
-  audio.pause();
-  audio.removeAttribute("src");
-  audio.src=track.audioUrl||("/api/audio?q="+encodeURIComponent(query));
-  audio.load();
-  preResolveNext(list,index+1);
-  audio.play().catch(async error=>{
-    if(token!==playbackToken)return;
-    if(track.audioUrl){
-      audio.src="/api/audio?q="+encodeURIComponent(query);
-      audio.load();
-      try{await audio.play();return;}catch(fallbackError){error=fallbackError;}
-    }
-    if(token!==playbackToken)return;
-    $("#togglePlay").textContent="▶";
-    setStatus("Unable to play this recording.");
-    showToast("This recording could not be opened. Try another track.");
-  });
+  const title=(track.title||"").trim(), artist=(track.artist||"").trim();
+  const queries=Array.from(new Set([title+" "+artist,title,title+" official audio"].map(q=>q.trim()).filter(Boolean)));
+  let attempt=0, failed=false;
+  const fail=()=>{
+    if(failed||token!==playbackToken)return;
+    failed=true;
+    if(attempt<queries.length-1){attempt++;setStatus("Trying another audio match…");loadAttempt();return;}
+    activeAudioFailure=null;$("#togglePlay").textContent="▶";
+    setStatus("This recording is unavailable right now.");
+    showToast("Could not play this track. Try another recording.");
+  };
+  const loadAttempt=()=>{
+    failed=false;audio.pause();audio.removeAttribute("src");
+    audio.src="/api/audio?q="+encodeURIComponent(queries[attempt]);audio.load();
+    audio.play().catch(fail);
+  };
+  activeAudioFailure=fail;setStatus("Loading "+title+"…");loadAttempt();
 }
 function setStatus(message) { $("#playerStatus").textContent = message; }
 function moveQueue(step) {
@@ -512,48 +537,13 @@ function syncPlayer() {
 }
 audio.addEventListener("timeupdate",syncPlayer);
 audio.addEventListener("durationchange",syncPlayer);
-audio.addEventListener("playing",()=>{syncPlayer();if(currentTrack)setStatus("Now playing · "+(currentTrack.title||"Christmas song"));});
+audio.addEventListener("playing",()=>{syncPlayer();activeAudioFailure=null;if(currentTrack)setStatus("Now playing · "+(currentTrack.title||"Christmas song"));});
 audio.addEventListener("playing",()=>document.querySelector(".player").classList.add("is-playing"));
 audio.addEventListener("pause",()=>document.querySelector(".player").classList.remove("is-playing"));
 audio.addEventListener("pause",syncPlayer);
 audio.addEventListener("ended",() => moveQueue(1));
 audio.addEventListener("waiting",syncPlayer);
-audio.addEventListener("error",syncPlayer);
-function makeSnow() {
-  const layer = $("#snow");
-  for (let i = 0; i < 28; i++) {
-    const flake = document.createElement("span");
-    flake.className = "snowflake";
-    flake.textContent = i % 4 === 0 ? "✧" : "❄";
-    flake.style.left = (Math.random() * 100) + "%";
-    flake.style.opacity = String(0.25 + Math.random() * 0.55);
-    flake.style.fontSize = (7 + Math.random() * 11) + "px";
-    flake.style.animationDuration = (12 + Math.random() * 18) + "s";
-    flake.style.animationDelay = (-Math.random() * 25) + "s";
-    layer.appendChild(flake);
-  }
-}
-function setupScrollMotion() {
-  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !("IntersectionObserver" in window)) return;
-  const items = document.querySelectorAll(".hero,.stats,.section,.footer,.feature-card");
-  items.forEach((element,index) => {
-    element.classList.add("reveal");
-    element.style.setProperty("--reveal-delay",(index % 4) * 65 + "ms");
-  });
-  const observer = new IntersectionObserver((entries,observerRef) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observerRef.unobserve(entry.target);
-      }
-    });
-  },{threshold:0.12,rootMargin:"0px 0px -28px 0px"});
-  items.forEach(element => observer.observe(element));
-}
-
-setupScrollMotion();
-makeSnow();
+audio.addEventListener("error",()=>{syncPlayer();if(activeAudioFailure)activeAudioFailure();});
 loadChart();
 </script>
 </body>
