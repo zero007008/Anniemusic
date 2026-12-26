@@ -1,88 +1,603 @@
-const API="https://nazriya.cv";
-const C={"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,x-refresh-token"};
-const j=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{"content-type":"application/json; charset=utf-8",...C}});
-const HOME=`<!doctype html>
+import { CHRISTMAS_TRACKS } from "./christmas-tracks.js";
+
+const API = "https://nazriya.cv";
+const CHRISTMAS_VERSION = "CHRISTMAS_CHART_2026_V1";
+const C = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET,POST,OPTIONS",
+  "access-control-allow-headers": "content-type,x-refresh-token",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin"
+};
+const json = (data, status = 200) => new Response(JSON.stringify(data), {
+  status,
+  headers: { "content-type": "application/json; charset=utf-8", ...C }
+});
+
+const HOME = `<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090711"><title>VELORA — Music</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b16">
+<meta name="description" content="VELORA Christmas Edition — a hundred songs for the most wonderful time of the year.">
+<title>VELORA — Christmas Edition</title>
 <style>
-:root{color-scheme:dark;--bg:#090711;--panel:#151020;--line:#ffffff18;--muted:#a99db8;--accent:#e8a4ff;--pink:#f09acb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#29163f,transparent 40%),radial-gradient(ellipse at 0 35%,#112d3b,transparent 30%),var(--bg);color:#f6f0ff;font:15px system-ui,sans-serif;padding-bottom:150px}
-button,input{font:inherit}button{cursor:pointer;color:inherit}header{position:sticky;top:0;z-index:5;padding:17px 6%;background:#0d0916eF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);letter-spacing:3px;font-weight:850}header b{color:var(--accent)}main{max-width:1100px;margin:auto;padding:28px 6%}.hero{padding:30px 0 24px}.tag{color:var(--accent);letter-spacing:2px;font-size:10px;font-weight:750}.hero h1{font-size:clamp(42px,8vw,76px);line-height:.98;letter-spacing:-3px;margin:12px 0}.hero h1 em{color:var(--accent);font-style:normal}.hero p,.muted,small{color:var(--muted)}
-.search{display:flex;gap:9px;margin:20px 0 28px}.search input{flex:1;min-width:0;background:#171020;border:1px solid #3a2a4c;padding:14px;color:white;border-radius:12px;outline:none}.search input:focus{border-color:var(--accent)}.search button,.primary{background:linear-gradient(130deg,#c879f4,#e58fca);border:0;border-radius:12px;padding:0 20px;color:#190d22;font-weight:800}.search button:disabled{opacity:.55}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 0 12px}.section-head h2{font-size:23px;margin:5px 0}.section-head small{font-size:11px}.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.track{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid transparent;border-radius:13px;min-width:0}.track:hover,.track:focus-within{background:#ffffff0a;border-color:var(--line)}.rank{width:19px;text-align:center;color:#93879f;font-size:12px}.thumb{width:52px;height:52px;flex-shrink:0;border-radius:9px;object-fit:cover;background:#291b38}.info{flex:1;min-width:0}.info strong,.info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.info strong{font-size:13px}.info small{font-size:11px;margin-top:5px}.track button{width:38px;height:38px;flex-shrink:0;border:1px solid #ffffff1a;border-radius:50%;background:#ffffff0c;color:var(--accent);font-size:16px}.track button:active{transform:scale(.94)}
-.empty{padding:22px 14px;color:var(--muted);border:1px dashed var(--line);border-radius:13px;text-align:center;font-size:13px}.history{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}.history button{flex-shrink:0;border:1px solid var(--line);background:#ffffff09;padding:8px 12px;border-radius:20px;color:#ded3ea;font-size:12px}.hidden{display:none!important}
-.player{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#120d1bf2;backdrop-filter:blur(22px);border-top:1px solid #ffffff20;padding:10px 5% calc(10px + env(safe-area-inset-bottom))}.player-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,2fr) auto;align-items:center;gap:15px}.now{display:flex;align-items:center;gap:10px;min-width:0}.art{width:43px;height:43px;border-radius:9px;background:linear-gradient(135deg,#6c3c8d,#17465a);display:grid;place-items:center;flex-shrink:0}.now-text{min-width:0}.now strong,.now small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.now strong{font-size:12px}.now small{font-size:10px;margin-top:3px}.audio-wrap{min-width:0}.audio-wrap audio{width:100%;height:38px}.player-buttons{display:flex;gap:7px}.player-buttons button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#ffffff0c;color:var(--accent)}#playerStatus{font-size:10px;color:var(--muted);margin-top:2px}
-.player{background:linear-gradient(105deg,#21132bfa,#1b1025f7 52%,#2b1429fa);border-top:1px solid #f09acb55;box-shadow:0 -12px 40px #0008;padding:12px 5% calc(12px + env(safe-area-inset-bottom))}
-.player-inner{grid-template-columns:minmax(120px,1fr) minmax(190px,1.5fr) minmax(70px,.5fr);gap:16px}
-.art{background:linear-gradient(135deg,#f09acb,#ad6be4);color:#32152f;font-size:22px;box-shadow:0 0 20px #ed9ad944}
-.player-center{min-width:0}.player-controls{display:flex;align-items:center;justify-content:center;gap:18px}
-.player-controls button{border:0;background:transparent;color:#f7c6e7;font-size:16px;width:32px;height:32px;border-radius:50%}
-.player-controls .play-main{width:42px;height:42px;background:linear-gradient(140deg,#ffb6dc,#d88cff);color:#2b1630;font-size:18px;font-weight:900;box-shadow:0 4px 18px #e88acb55}
-.player-controls button:active{transform:scale(.92)}
-.timeline{display:flex;align-items:center;gap:8px;margin-top:3px}.timeline span{font-size:9px;color:#cbb8d0;font-variant-numeric:tabular-nums;min-width:28px}
-.timeline input,.player-volume input{appearance:none;height:4px;border-radius:8px;background:linear-gradient(90deg,#f09acb,#bd83ef);outline:none;min-width:0}
-.timeline input{flex:1}.timeline input::-webkit-slider-thumb,.player-volume input::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:#ffe0f0;border:1px solid #d77bb9;box-shadow:0 0 8px #f09acb}
-.player-volume{display:flex;align-items:center;gap:8px;color:#f3b6d7}.player-volume input{width:65px}
-#playerStatus{font-size:10px;color:#f2b9d9;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root{color-scheme:dark;--bg:#071711;--panel:#0e241c;--panel2:#142c22;--green:#1e7650;--mint:#a6d7b4;--red:#a82f3d;--red2:#6f1e2c;--gold:#e9c77e;--cream:#fff4df;--muted:#a5b6a8;--line:#ffffff17;--shadow:0 24px 70px #0008}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -5%,#24543b77,transparent 36%),radial-gradient(ellipse at 0 45%,#5b182633,transparent 34%),var(--bg);color:var(--cream);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:132px;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+.snow-layer{pointer-events:none;position:fixed;inset:0;z-index:40;overflow:hidden}
+.snowflake{position:absolute;top:-25px;color:#fff9;text-shadow:0 0 12px #fff9;animation:snowfall linear infinite;will-change:transform}
+@keyframes snowfall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+@keyframes shimmer{0%,100%{opacity:.55;transform:scale(.98)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes glow{0%,100%{box-shadow:0 0 16px #e9c77e22}50%{box-shadow:0 0 36px #e9c77e55}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.lights{height:13px;position:absolute;top:0;left:0;right:0;z-index:3;opacity:.9;background:radial-gradient(circle at 4% 50%,#f4d47c 0 4px,transparent 5px),radial-gradient(circle at 13% 50%,#d94a55 0 4px,transparent 5px),radial-gradient(circle at 22% 50%,#8ac79a 0 4px,transparent 5px),radial-gradient(circle at 31% 50%,#f4d47c 0 4px,transparent 5px),radial-gradient(circle at 40% 50%,#d94a55 0 4px,transparent 5px),radial-gradient(circle at 49% 50%,#8ac79a 0 4px,transparent 5px),radial-gradient(circle at 58% 50%,#f4d47c 0 4px,transparent 5px),radial-gradient(circle at 67% 50%,#d94a55 0 4px,transparent 5px),radial-gradient(circle at 76% 50%,#8ac79a 0 4px,transparent 5px),radial-gradient(circle at 85% 50%,#f4d47c 0 4px,transparent 5px),radial-gradient(circle at 94% 50%,#d94a55 0 4px,transparent 5px)}
+.wrap{max-width:1240px;margin:auto;padding:0 30px}
+header{position:sticky;top:0;z-index:20;background:#071711df;backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#e7c77e,#a82f3d);color:#29180f;font-size:23px;box-shadow:0 7px 25px #d6a34b33}
+.brand-name{font-size:20px;font-weight:900;letter-spacing:2.7px;line-height:1}
+.brand-name span{color:var(--gold)}
+.brand-sub{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:6px}
+.nav-links{display:flex;align-items:center;gap:26px;color:#c0cdbf;font-size:13px}
+.nav-links a:hover,.nav-links button:hover{color:var(--gold)}
+.nav-links button{background:none;border:0;padding:0}
+.season-pill{border:1px solid #d9bb7155;background:#d9bb7114;color:var(--gold);border-radius:99px;padding:8px 13px;font-size:11px;letter-spacing:1px;white-space:nowrap}
+main{padding-top:28px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:420px;border:1px solid #e8c77e35;border-radius:30px;background:linear-gradient(105deg,#102c20f5 0%,#122a20ed 48%,#441b29e8 100%);box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;padding:48px 54px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 42%,#e5bf7333,transparent 30%),radial-gradient(circle at 98% 0,#b73a4a55,transparent 30%),linear-gradient(130deg,transparent 50%,#0002)}
+.hero-copy{position:relative;z-index:2;max-width:650px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:800}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--gold)}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-2.8px;font-weight:500;margin:19px 0 17px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{color:#c0cbbf;max-width:450px;font-size:14px;line-height:1.8}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn-gold,.btn-glass{border-radius:13px;padding:13px 20px;font-weight:800;font-size:12px;letter-spacing:.4px;transition:transform .2s,box-shadow .2s}
+.btn-gold{border:0;background:linear-gradient(130deg,#f2d995,#d7a64e);color:#281b0c;box-shadow:0 9px 26px #d8a84d35}
+.btn-glass{border:1px solid #ffffff35;background:#ffffff0c;color:var(--cream)}
+.btn-gold:hover,.btn-glass:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0004}
+.hero-note{margin-top:18px;color:#aab9a8;font-size:10px;letter-spacing:1px}
+.hero-art{position:relative;min-height:315px;display:grid;place-items:center}
+.album-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#c83f4930;filter:blur(42px);animation:shimmer 5s ease-in-out infinite}
+.album-card{position:relative;width:220px;height:275px;border:1px solid #f2d99577;border-radius:20px;transform:rotate(5deg);background:linear-gradient(155deg,#23543b,#0d211a 55%,#641e2d);box-shadow:0 25px 65px #0008,0 0 35px #e9c77e22;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:float 6s ease-in-out infinite}
+.album-card:before,.album-card:after{content:"";position:absolute;border:1px solid #e9c77e55;border-radius:50%;width:170px;height:170px}
+.album-card:before{top:-75px;right:-60px}.album-card:after{bottom:-100px;left:-70px;width:230px;height:230px}
+.album-star{font-size:52px;color:var(--gold);text-shadow:0 0 24px #f4d58c77}
+.album-title{font-family:Georgia,serif;font-size:22px;text-align:center;line-height:1.1;margin-top:10px}
+.album-caption{font-size:8px;letter-spacing:3px;color:#e8d5a3;margin-top:12px}
+.ornament{position:absolute;border-radius:50%;border:2px solid #f3d58b;background:radial-gradient(circle at 30% 25%,#fff8,#c13c4c 24%,#701d2b 70%);box-shadow:0 10px 25px #0006}
+.ornament.one{width:53px;height:53px;top:26px;right:8%}.ornament.two{width:32px;height:32px;bottom:23px;left:8%;background:radial-gradient(circle at 30% 25%,#fff8,#e5c77a 24%,#94702c 70%)}
+.spark{position:absolute;color:var(--gold);font-size:20px;animation:shimmer 3s infinite}
+.spark.a{top:12%;left:13%}.spark.b{right:4%;bottom:17%;animation-delay:1s}.spark.c{left:2%;bottom:33%;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:19px 0 38px}
+.stat{border:1px solid var(--line);background:linear-gradient(140deg,#ffffff09,#ffffff03);border-radius:17px;padding:16px 19px;display:flex;align-items:center;gap:12px}
+.stat-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#e9c77e18;color:var(--gold);font-size:17px}
+.stat strong{display:block;font-size:16px}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.section{margin:38px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
+.kicker{font-size:9px;letter-spacing:2.5px;color:var(--gold);font-weight:800}
+.section-head h2{font-family:Georgia,serif;font-weight:500;font-size:32px;line-height:1.1;margin:6px 0 0}
+.section-head p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.count{border:1px solid #e9c77e44;border-radius:99px;padding:7px 12px;color:var(--gold);font-size:10px;white-space:nowrap}
+.search-panel{display:flex;gap:10px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:16px;background:#ffffff08;max-width:560px;width:100%}
+.search-panel input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--cream);padding:9px 11px;font-size:13px}
+.search-panel input::placeholder{color:#829486}
+.search-panel button{border:0;border-radius:11px;background:var(--gold);color:#2b1c0d;padding:10px 16px;font-size:11px;font-weight:900}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 18px}
+.filter{border:1px solid var(--line);background:#ffffff08;color:#aebdae;border-radius:99px;padding:8px 13px;font-size:10px;transition:all .2s}
+.filter.active,.filter:hover{border-color:#d8bb7180;background:#d8bb711a;color:var(--gold)}
+.track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.track{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px;border:1px solid transparent;border-radius:15px;background:linear-gradient(100deg,#ffffff08,#ffffff03);transition:background .2s,border-color .2s,transform .2s}
+.track:hover{background:linear-gradient(100deg,#1b4933aa,#ffffff08);border-color:#d9bb713b;transform:translateY(-2px)}
+.rank{width:22px;text-align:center;color:#829587;font-size:11px;font-variant-numeric:tabular-nums}
+.cover{width:49px;height:49px;flex:0 0 49px;border-radius:11px;display:grid;place-items:center;font-size:20px;color:#fff8;box-shadow:inset 0 0 22px #0003}
+.cover.red{background:linear-gradient(145deg,#c14c52,#5e1b2b)}
+.cover.green{background:linear-gradient(145deg,#47845c,#143b2b)}
+.cover.gold{background:linear-gradient(145deg,#c5a05b,#65471f)}
+.cover.ice{background:linear-gradient(145deg,#709d9d,#27444a)}
+.track-info{flex:1;min-width:0}
+.track-info strong,.track-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track-info strong{font-size:12px;font-weight:750;color:#fff7e9}
+.track-info small{font-size:10px;color:#9eae9f;margin-top:4px}
+.track-actions{display:flex;align-items:center;gap:5px}
+.icon-btn{width:32px;height:32px;border:1px solid transparent;border-radius:50%;background:transparent;color:#a8b7a8;font-size:14px;transition:all .2s}
+.icon-btn:hover{color:var(--gold);background:#e9c77e18;border-color:#e9c77e33}
+.icon-btn.fav{color:#f28b92}
+.play-btn{background:#e9c77e;color:#24190c;font-size:12px;font-weight:900}
+.play-btn:hover{background:#ffdfa0;color:#24190c}
+.empty{grid-column:1/-1;text-align:center;padding:35px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:12px}
+.search-results{margin-top:18px}
+.search-results .track-grid{margin-top:12px}
+.featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.feature-card{position:relative;overflow:hidden;min-height:150px;padding:19px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(135deg,#1a4a32,#10271e 70%);transition:transform .25s,border-color .25s}
+.feature-card:nth-child(2){background:linear-gradient(135deg,#672633,#2c1721 75%)}
+.feature-card:nth-child(3){background:linear-gradient(135deg,#6d552c,#2e2818 75%)}
+.feature-card:hover{transform:translateY(-4px);border-color:#e9c77e66}
+.feature-card .big{font-size:29px}.feature-card h3{font-family:Georgia,serif;font-size:21px;font-weight:500;margin:12px 0 4px}.feature-card p{font-size:10px;color:#d1d6c8;margin:0}.feature-card:after{content:"✦";position:absolute;right:15px;bottom:-25px;font-size:100px;color:#ffffff0b}
+.footer{margin:54px 0 20px;padding:24px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#839486;font-size:10px}
+.footer b{color:var(--gold);letter-spacing:2px}
+.player{position:fixed;z-index:30;left:0;right:0;bottom:0;padding:12px 24px calc(12px + env(safe-area-inset-bottom));background:#0a1b14ed;backdrop-filter:blur(24px);border-top:1px solid #e9c77e3b;box-shadow:0 -15px 50px #0008}
+.player-inner{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(150px,1fr) minmax(200px,1.4fr) minmax(100px,1fr);align-items:center;gap:20px}
+.now{display:flex;align-items:center;gap:11px;min-width:0}
+.now-cover{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,#b33b49,#1e6542);font-size:20px;flex:0 0 46px}
+.now-info{min-width:0}.now-info strong,.now-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.now-info strong{font-size:11px}.now-info small{font-size:9px;color:var(--muted);margin-top:3px}
+.player-center{min-width:0}.controls{display:flex;justify-content:center;align-items:center;gap:15px}
+.controls button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#d7e0d2;font-size:14px}
+.controls .main-play{width:38px;height:38px;background:var(--gold);color:#25190c;font-weight:900;font-size:15px;box-shadow:0 0 22px #e9c77e35}
+.timeline{display:flex;align-items:center;gap:8px;margin-top:6px}
+.timeline span{font-size:9px;color:#9bac9c;min-width:27px;font-variant-numeric:tabular-nums}
+.timeline input,.volume input{appearance:none;height:4px;border-radius:8px;background:linear-gradient(90deg,#e9c77e,#6eac7d);outline:0;min-width:0}
+.timeline input{flex:1}
+.timeline input::-webkit-slider-thumb,.volume input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#fff0c4;border:1px solid #d2aa57}
+.volume{display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--gold);font-size:12px}
+.volume input{width:85px}
 #audio{display:none}
-@media(max-width:680px){main{padding:18px 5%}.hero{padding-top:24px}.hero h1{letter-spacing:-2px}.tracks{grid-template-columns:1fr}.section-head h2{font-size:20px}.player-inner{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}.now{grid-column:1;grid-row:1}.player-center{grid-column:1/-1;grid-row:2}.player-volume{display:none}.player{padding-left:4%;padding-right:4%}}
+.status-line{font-size:9px;color:#a7b8a5;text-align:center;margin-top:2px;min-height:13px}
+.toast{position:fixed;z-index:60;left:50%;bottom:118px;transform:translateX(-50%);border:1px solid #e9c77e55;border-radius:12px;background:#13291f;padding:11px 15px;color:var(--cream);font-size:11px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(max-width:850px){.hero{padding:38px 34px;min-height:380px}.hero-art{transform:scale(.86)}.nav-links{gap:15px}.wrap{padding:0 22px}}
+@media(max-width:650px){body{padding-bottom:150px}.wrap{padding:0 15px}.nav{height:66px}.brand-mark{width:38px;height:38px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.nav-links{display:none}.season-pill{font-size:9px;padding:7px 10px}.hero{grid-template-columns:1fr;min-height:0;padding:30px 23px 18px;border-radius:23px}.hero h1{font-size:55px}.hero p{font-size:12px}.hero-art{min-height:190px;transform:none;margin-top:2px}.album-card{width:138px;height:170px;border-radius:15px}.album-card:before,.album-card:after{width:120px;height:120px}.album-star{font-size:35px}.album-title{font-size:17px}.album-caption{font-size:6px}.ornament.one{width:37px;height:37px;top:6px;right:14%}.ornament.two{width:24px;height:24px;bottom:10px;left:14%}.stats{gap:7px;margin:13px 0 30px}.stat{padding:11px 9px;gap:7px}.stat-icon{width:29px;height:29px;font-size:13px}.stat strong{font-size:13px}.stat small{font-size:8px}.section{margin:30px 0}.section-head h2{font-size:27px}.section-head p{font-size:10px}.search-panel{max-width:none}.track-grid{grid-template-columns:1fr;gap:6px}.track{padding:9px}.cover{width:45px;height:45px;flex-basis:45px}.featured-grid{grid-template-columns:1fr}.feature-card{min-height:120px}.footer{font-size:9px}.player{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.player-inner{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.now{grid-column:1;grid-row:1}.player-center{grid-column:1/-1;grid-row:2}.volume{display:none}.controls{gap:17px}.timeline{margin-top:2px}.toast{bottom:138px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header>VELORA <b>●</b></header>
-<main>
-<section class="hero"><span class="tag">YOUR SOUND. YOUR WORLD.</span><h1>Music that<br><em>moves you.</em></h1><p>Discover trending tracks and keep your music close.</p></section>
-<form class="search" id="searchForm"><input id="query" placeholder="Search songs or artists…" autocomplete="off" required><button id="searchButton" type="submit">Search</button></form>
-<section id="searchSection" class="hidden">
-<div class="section-head"><div><span class="tag">YOUR SEARCH</span><h2 id="searchHeading">Search results</h2></div><small id="searchStatus"></small></div>
-<div id="searchResults" class="tracks"></div>
-</section>
-<section id="historySection" class="hidden"><div class="section-head"><div><span class="tag">PICK UP WHERE YOU LEFT OFF</span><h2>Recent searches</h2></div></div><div id="searchHistory" class="history"></div></section>
-<section>
-<div class="section-head"><div><span class="tag">UPDATED DAILY</span><h2 id="trendingHeading">Trending Top 100</h2></div><small id="updated">Loading chart…</small></div>
-<div id="trendingTracks" class="tracks"><div class="empty">Loading trending songs…</div></div>
-</section>
+<div class="lights"></div>
+<div class="snow-layer" id="snow" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <div class="brand-mark">✦</div>
+      <div><div class="brand-name">VELORA<span>®</span></div><div class="brand-sub">YOUR SOUND. YOUR WORLD.</div></div>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#holiday-hits">Holiday Hits</a><a href="#top-100">Top 100</a>
+      <button id="favoritesNav" type="button">♥ Favorites</button>
+    </nav>
+    <span class="season-pill">✧ CHRISTMAS EDITION 2026</span>
+  </div>
+</header>
+<main class="wrap" id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">THE MOST WONDERFUL SOUND OF THE YEAR</span>
+      <h1>Let the<br><em>season</em> sing.</h1>
+      <p>From timeless carols to the biggest festive hits — press play and let a little Christmas magic find its way in.</p>
+      <div class="hero-actions">
+        <button class="btn-gold" id="playCollection" type="button">▶ &nbsp; PLAY CHRISTMAS TOP 100</button>
+        <a class="btn-glass" href="#top-100">Explore the collection &nbsp; ↓</a>
+      </div>
+      <div class="hero-note">A LITTLE MAGIC. A LOT OF MUSIC. ALL SEASON LONG.</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="album-glow"></div><div class="ornament one"></div><div class="ornament two"></div>
+      <span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span>
+      <div class="album-card"><div class="album-star">✦</div><div class="album-title">A Very<br>VELORA<br>Christmas</div><div class="album-caption">THE HOLIDAY COLLECTION</div></div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Collection details">
+    <div class="stat"><div class="stat-icon">♫</div><div><strong id="songCount">100</strong><small>Christmas songs</small></div></div>
+    <div class="stat"><div class="stat-icon">❄</div><div><strong>All season</strong><small>Festive favourites</small></div></div>
+    <div class="stat"><div class="stat-icon">✧</div><div><strong>Made to play</strong><small>Your holiday soundtrack</small></div></div>
+  </section>
+
+  <section class="section" id="holiday-hits">
+    <div class="section-head"><div><span class="kicker">HAND-PICKED FOR THE HOLIDAYS</span><h2>Holiday moods</h2><p>Pick a little Christmas feeling.</p></div></div>
+    <div class="featured-grid">
+      <article class="feature-card"><div class="big">🎄</div><h3>Christmas Classics</h3><p>Golden oldies and songs that never get old.</p></article>
+      <article class="feature-card"><div class="big">🎁</div><h3>Modern Holiday Pop</h3><p>Fresh festive energy for your December nights.</p></article>
+      <article class="feature-card"><div class="big">❄</div><h3>Winter & Carols</h3><p>Beautiful melodies for a quieter moment.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="top-100">
+    <div class="section-head">
+      <div><span class="kicker">THE FESTIVE CHART</span><h2>Christmas Top 100</h2><p>One hundred songs. One very merry playlist.</p></div>
+      <span class="count" id="chartCount">100 TRACKS</span>
+    </div>
+    <form class="search-panel" id="searchForm">
+      <span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Find a Christmas song or artist…" autocomplete="off">
+      <button type="submit" id="searchButton">SEARCH</button>
+    </form>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all" type="button">All 100</button>
+      <button class="filter" data-filter="classic" type="button">Classics</button>
+      <button class="filter" data-filter="pop" type="button">Holiday Pop</button>
+      <button class="filter" data-filter="classical" type="button">Carols</button>
+      <button class="filter" data-filter="jazz" type="button">Jazz & Soul</button>
+      <button class="filter" data-filter="favorites" type="button">♥ Favorites</button>
+    </div>
+    <div id="searchResults" class="search-results" hidden>
+      <div class="section-head"><div><span class="kicker">YOUR SEARCH</span><h2 id="searchHeading">Search results</h2></div><span class="count" id="searchCount"></span></div>
+      <div class="track-grid" id="searchTracks"></div>
+    </div>
+    <div class="track-grid" id="tracks"><div class="empty">Loading your Christmas soundtrack…</div></div>
+  </section>
+  <footer class="footer"><span><b>VELORA</b> &nbsp; YOUR SOUND. YOUR WORLD.</span><span>Made for the magic of Christmas ✦</span></footer>
 </main>
-<div class="player"><div class="player-inner">
-<div class="now"><div class="art" id="playerArt">♫</div><div class="now-text"><strong id="nowTitle">Choose a track</strong><small id="nowArtist">VELORA PLAYER</small><div id="playerStatus">Ready when you are ♡</div></div></div>
-<div class="player-center">
-<div class="player-controls"><button id="previous" type="button" aria-label="Previous track">|◀</button><button id="togglePlay" class="play-main" type="button" aria-label="Play">▶</button><button id="next" type="button" aria-label="Next track">▶|</button></div>
-<div class="timeline"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div>
+
+<div class="player">
+  <div class="player-inner">
+    <div class="now"><div class="now-cover" id="nowCover">✦</div><div class="now-info"><strong id="nowTitle">Choose your Christmas song</strong><small id="nowArtist">VELORA HOLIDAY PLAYER</small></div></div>
+    <div class="player-center">
+      <div class="controls"><button id="previous" type="button" aria-label="Previous track">|◀</button><button id="togglePlay" class="main-play" type="button" aria-label="Play">▶</button><button id="next" type="button" aria-label="Next track">▶|</button></div>
+      <div class="timeline"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div>
+      <div class="status-line" id="playerStatus">Ready for a little Christmas magic.</div>
+    </div>
+    <div class="volume"><span>♫</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume"></div>
+    <audio id="audio" preload="metadata" playsinline></audio>
+  </div>
 </div>
-<div class="player-volume"><span>♪</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume"></div>
-<audio id="audio" preload="metadata" playsinline></audio>
-</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const $=s=>document.querySelector(s),audio=$('#audio');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let trendingItems=[],searchItems=[],queue=[],currentIndex=-1,searchBusy=false;
-function renderTracks(target,items,source){const box=$(target);if(!items.length){box.innerHTML='<div class="empty">No songs to show yet.</div>';return;}box.innerHTML=items.map((t,i)=>'<div class="track"><span class="rank">'+(t.position||i+1)+'</span><img class="thumb" loading="lazy" src="'+esc(t.thumbnail||'')+'" alt=""><div class="info"><strong>'+esc(t.title||'Unknown title')+'</strong><small>'+esc(t.artist||'Unknown artist')+(t.duration?' · '+esc(t.duration):'')+'</small></div><button type="button" data-play-source="'+source+'" data-play-index="'+i+'" aria-label="Play '+esc(t.title||'track')+'">▶</button></div>').join('');}
-function setStatus(s){$('#playerStatus').textContent=s;}
-function saveQueue(){try{localStorage.setItem('velora:queue',JSON.stringify(queue));localStorage.setItem('velora:index',String(currentIndex));}catch(e){}}
-function clock(t){if(!Number.isFinite(t)||t<0)return '0:00';const m=Math.floor(t/60),sec=Math.floor(t%60);return m+':'+String(sec).padStart(2,'0');}
-function syncPlayer(){const pct=audio.duration?Math.min(1000,Math.round(audio.currentTime/audio.duration*1000)):0;$('#seek').value=pct;$('#currentTime').textContent=clock(audio.currentTime);$('#duration').textContent=clock(audio.duration);$('#togglePlay').textContent=audio.paused?'▶':'Ⅱ';$('#togglePlay').setAttribute('aria-label',audio.paused?'Play':'Pause');}
-async function startPlayback(){if(!audio.src){setStatus('သီချင်းတစ်ပုဒ် အရင်ရွေးပါ ♡');return;}try{const p=audio.play();if(p&&p.then)await p;setStatus('Now playing ♡');}catch(e){setStatus(e.name==='NotAllowedError'?'▶ ကိုထပ်နှိပ်ပြီး ဖွင့်ပါ':'ဖွင့်မရပါ · '+e.message);}}
-async function playTrack(track,list,index){queue=list.slice();currentIndex=index;saveQueue();$('#nowTitle').textContent=track.title||'Unknown title';$('#nowArtist').textContent=track.artist||'Unknown artist';$('#playerArt').textContent='♫';setStatus('သီချင်းရှာနေပါတယ်…');$('#togglePlay').textContent='…';try{const r=await fetch('/api/audio?q='+encodeURIComponent(track.title||''));const d=await r.json();if(!r.ok||!d.success||!d.audio)throw Error(d.error||'Audio link မရပါ');const media=new URL(d.audio,location.origin);if(!['https:','http:'].includes(media.protocol))throw Error('Audio link format မမှန်ပါ');audio.pause();audio.removeAttribute('src');audio.src=media.href;audio.load();setStatus('သီချင်းရပါပြီ · ဖွင့်နေပါတယ်');await startPlayback();}catch(e){setStatus('အသံဖွင့်မရပါ · '+e.message);$('#togglePlay').textContent='▶';}}
-function playAdjacent(step){if(!queue.length)return;const next=currentIndex+step;if(next<0||next>=queue.length)return;playTrack(queue[next],queue,next);}
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-play-index]');if(!b)return;const list=b.dataset.playSource==='search'?searchItems:trendingItems;const i=Number(b.dataset.playIndex);if(list[i])playTrack(list[i],list,i);});
-$('#togglePlay').addEventListener('click',()=>{if(audio.paused)startPlayback();else audio.pause();});
-$('#previous').addEventListener('click',()=>playAdjacent(-1));$('#next').addEventListener('click',()=>playAdjacent(1));
-$('#seek').addEventListener('input',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=(Number($('#seek').value)/1000)*audio.duration;});
-$('#volume').addEventListener('input',()=>{audio.volume=Number($('#volume').value);});
-audio.volume=.85;
-audio.addEventListener('timeupdate',syncPlayer);audio.addEventListener('durationchange',syncPlayer);audio.addEventListener('playing',()=>{setStatus('Now playing ♡');syncPlayer();});audio.addEventListener('waiting',()=>setStatus('Buffering…'));audio.addEventListener('pause',()=>{syncPlayer();if(audio.currentTime>0&&!audio.ended)setStatus('Paused');});audio.addEventListener('error',()=>{setStatus('Audio source ကို မရနိုင်ပါ · နောက်တစ်ပုဒ် စမ်းပါ');syncPlayer();});
-audio.addEventListener('ended',()=>playAdjacent(1));
-async function loadTrending(){try{const r=await fetch('/api/trending?limit=100');const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||'Could not load chart');trendingItems=d.results||[];$('#trendingHeading').textContent=d.meta?.source==='saved-searches'?'Your saved tracks':'Trending Top 100';renderTracks('#trendingTracks',trendingItems,'trending');$('#updated').textContent=d.meta?.source==='saved-searches'?'From your saved searches · chart refresh pending':d.meta?.refreshed_at?'Updated '+new Date(d.meta.refreshed_at).toLocaleString():'Waiting for chart refresh';}catch(e){$('#trendingTracks').innerHTML='<div class="empty">'+esc(e.message)+'</div>';$('#updated').textContent='Unavailable';}}async function loadSavedSearch(q){const r=await fetch('/api/search/saved?limit=50&q='+encodeURIComponent(q));const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||'Could not restore saved search');searchItems=d.results||[];$('#searchHeading').textContent=q;$('#searchStatus').textContent=searchItems.length+' saved tracks';$('#searchSection').classList.remove('hidden');renderTracks('#searchResults',searchItems,'search');}
-async function loadSearchHistory(){try{const r=await fetch('/api/search/saved?limit=100');const d=await r.json();const rows=d.results||[];const seen=new Set(),queries=[];for(const x of rows){if(x.query&&!seen.has(x.query)){seen.add(x.query);queries.push(x.query);}}const box=$('#searchHistory');if(!queries.length){$('#historySection').classList.add('hidden');return;}box.innerHTML=queries.slice(0,8).map(q=>'<button type="button" data-history-query="'+esc(q)+'">'+esc(q)+'</button>').join('');$('#historySection').classList.remove('hidden');}catch(e){}}
-$('#searchHistory').addEventListener('click',e=>{const b=e.target.closest('button[data-history-query]');if(!b)return;const q=b.dataset.historyQuery;$('#query').value=q;loadSavedSearch(q).catch(e=>$('#searchStatus').textContent=e.message);});
-$('#searchForm').addEventListener('submit',async e=>{e.preventDefault();if(searchBusy)return;const q=$('#query').value.trim();if(!q)return;searchBusy=true;$('#searchButton').disabled=true;$('#searchButton').textContent='Searching…';$('#searchSection').classList.remove('hidden');$('#searchHeading').textContent=q;$('#searchStatus').textContent='Searching…';$('#searchResults').innerHTML='<div class="empty">Finding tracks…</div>';try{const r=await fetch('/api/search?q='+encodeURIComponent(q));const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||'Search failed');searchItems=d.results||[];try{localStorage.setItem('velora:lastSearch',q);}catch(e){}$('#searchStatus').textContent=searchItems.length+' tracks found · saved';renderTracks('#searchResults',searchItems,'search');await loadSearchHistory();}catch(err){$('#searchStatus').textContent=err.message;$('#searchResults').innerHTML='<div class="empty">'+esc(err.message)+'</div>';}finally{searchBusy=false;$('#searchButton').disabled=false;$('#searchButton').textContent='Search';}});
-async function init(){await Promise.all([loadTrending(),loadSearchHistory()]);let last='';try{last=localStorage.getItem('velora:lastSearch')||'';}catch(e){}if(last){$('#query').value=last;try{await loadSavedSearch(last);}catch(e){$('#searchStatus').textContent='Saved results unavailable';}}try{const q=JSON.parse(localStorage.getItem('velora:queue')||'[]');const i=Number(localStorage.getItem('velora:index')||'-1');if(Array.isArray(q)&&q.length){queue=q;currentIndex=i;const t=q[i];if(t){$('#nowTitle').textContent=t.title||'Last track';$('#nowArtist').textContent=t.artist||'';setStatus('Tap play to resume');}}}catch(e){}}
-init();
+"use strict";
+const $ = (selector) => document.querySelector(selector);
+const audio = $("#audio");
+const symbols = ["✦","❄","♫","✧"];
+let allTracks = [];
+let visibleTracks = [];
+let searchTracks = [];
+let queue = [];
+let currentIndex = -1;
+let activeFilter = "all";
+let toastTimer = null;
+let favorites = new Set();
+try { favorites = new Set(JSON.parse(localStorage.getItem("velora:christmas:favorites") || "[]")); } catch (e) {}
+
+function escapeHTML(value) {
+  return String(value == null ? "" : value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+}
+function showToast(message) {
+  const box = $("#toast");
+  box.textContent = message;
+  box.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+}
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2,"0");
+}
+function coverClass(index) {
+  return ["red","green","gold","ice"][index % 4];
+}
+function trackCard(track,index,source) {
+  const isFav = favorites.has(String(track.id));
+  const title = escapeHTML(track.title || "Untitled");
+  const artist = escapeHTML(track.artist || "Christmas collection");
+  const id = escapeHTML(track.id || "");
+  const rank = track.position || index + 1;
+  return '<article class="track">' +
+    '<span class="rank">' + String(rank).padStart(2,"0") + '</span>' +
+    '<div class="cover ' + coverClass(index) + '">' + symbols[index % symbols.length] + '</div>' +
+    '<div class="track-info"><strong title="' + title + '">' + title + '</strong><small title="' + artist + '">' + artist + '</small></div>' +
+    '<div class="track-actions">' +
+    '<button class="icon-btn ' + (isFav ? "fav" : "") + '" data-action="favorite" data-id="' + id + '" type="button" aria-label="Toggle favorite">' + (isFav ? "♥" : "♡") + '</button>' +
+    '<button class="icon-btn play-btn" data-action="play" data-source="' + source + '" data-index="' + index + '" type="button" aria-label="Play ' + title + '">▶</button>' +
+    '</div></article>';
+}
+function renderTracks(items,target,source) {
+  const box = $(target);
+  if (!items.length) {
+    box.innerHTML = '<div class="empty">No tracks found in this collection.</div>';
+    return;
+  }
+  box.innerHTML = items.map((track,index) => trackCard(track,index,source)).join("");
+}
+function setFilter(filter) {
+  activeFilter = filter;
+  document.querySelectorAll(".filter").forEach(button => button.classList.toggle("active",button.dataset.filter === filter));
+  let list = allTracks;
+  if (filter === "favorites") list = allTracks.filter(track => favorites.has(String(track.id)));
+  else if (filter !== "all") list = allTracks.filter(track => track.category === filter);
+  visibleTracks = list;
+  renderTracks(visibleTracks,"#tracks","chart");
+  $("#chartCount").textContent = list.length + (list.length === 1 ? " TRACK" : " TRACKS");
+}
+function saveFavorites() {
+  try { localStorage.setItem("velora:christmas:favorites",JSON.stringify(Array.from(favorites))); } catch (e) {}
+}
+async function loadChart() {
+  try {
+    const response = await fetch("/api/trending?limit=100",{cache:"no-store"});
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.error || "Chart unavailable");
+    allTracks = Array.isArray(data.results) ? data.results : [];
+    $("#songCount").textContent = allTracks.length;
+    setFilter(activeFilter);
+    $("#playerStatus").textContent = allTracks.length === 100 ? "Your Christmas Top 100 is ready." : "Loaded " + allTracks.length + " festive tracks.";
+  } catch (error) {
+    $("#tracks").innerHTML = '<div class="empty">Christmas chart could not load. ' + escapeHTML(error.message) + '</div>';
+    $("#playerStatus").textContent = "Chart connection unavailable.";
+  }
+}
+async function playTrack(track,list,index) {
+  if (!track) return;
+  queue = list.slice();
+  currentIndex = index;
+  $("#nowTitle").textContent = track.title || "Christmas song";
+  $("#nowArtist").textContent = track.artist || "VELORA";
+  $("#nowCover").textContent = "✦";
+  $("#togglePlay").textContent = "…";
+  setStatus("Finding your song…");
+  const query = (track.title || "") + (track.artist ? " " + track.artist : "");
+  try {
+    const response = await fetch("/api/audio?q=" + encodeURIComponent(query),{cache:"no-store"});
+    const data = await response.json();
+    if (!response.ok || !data.success || !data.audio) throw new Error(data.error || "No playable audio URL");
+    const media = new URL(data.audio,location.origin);
+    if (media.protocol !== "https:" && media.protocol !== "http:") throw new Error("Invalid audio link");
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.src = media.href;
+    audio.load();
+    await audio.play();
+    setStatus("Now playing · " + (track.title || "Christmas song"));
+  } catch (error) {
+    $("#togglePlay").textContent = "▶";
+    setStatus("Could not play this track · " + error.message);
+    showToast("This recording is unavailable. Try another song.");
+  }
+}
+function setStatus(message) { $("#playerStatus").textContent = message; }
+function moveQueue(step) {
+  if (!queue.length) return;
+  const nextIndex = currentIndex + step;
+  if (nextIndex < 0 || nextIndex >= queue.length) return;
+  playTrack(queue[nextIndex],queue,nextIndex);
+}
+document.addEventListener("click",event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const action = button.dataset.action;
+  if (action === "favorite") {
+    const id = String(button.dataset.id);
+    if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+    saveFavorites();
+    setFilter(activeFilter);
+    if (searchTracks.length) renderTracks(searchTracks,"#searchTracks","search");
+    showToast(favorites.has(id) ? "Added to your favourites ♥" : "Removed from favourites");
+  }
+  if (action === "play") {
+    const source = button.dataset.source;
+    const index = Number(button.dataset.index);
+    const list = source === "search" ? searchTracks : visibleTracks;
+    if (list[index]) playTrack(list[index],list,index);
+  }
+});
+$("#filters").addEventListener("click",event => {
+  const button = event.target.closest("button[data-filter]");
+  if (button) setFilter(button.dataset.filter);
+});
+$("#searchForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  const query = $("#query").value.trim();
+  if (!query) return;
+  $("#searchButton").disabled = true;
+  $("#searchButton").textContent = "…";
+  $("#searchResults").hidden = false;
+  $("#searchHeading").textContent = query;
+  $("#searchCount").textContent = "SEARCHING";
+  $("#searchTracks").innerHTML = '<div class="empty">Finding festive tracks…</div>';
+  try {
+    const response = await fetch("/api/search?q=" + encodeURIComponent(query),{cache:"no-store"});
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.error || "Search failed");
+    searchTracks = Array.isArray(data.results) ? data.results : [];
+    $("#searchCount").textContent = searchTracks.length + " RESULTS";
+    renderTracks(searchTracks,"#searchTracks","search");
+  } catch (error) {
+    searchTracks = [];
+    $("#searchCount").textContent = "UNAVAILABLE";
+    $("#searchTracks").innerHTML = '<div class="empty">' + escapeHTML(error.message) + '</div>';
+  } finally {
+    $("#searchButton").disabled = false;
+    $("#searchButton").textContent = "SEARCH";
+  }
+});
+$("#favoritesNav").addEventListener("click",() => {
+  setFilter("favorites");
+  location.hash = "top-100";
+});
+$("#playCollection").addEventListener("click",() => {
+  if (allTracks.length) playTrack(allTracks[0],allTracks,0);
+  else showToast("Christmas chart is still loading.");
+});
+$("#togglePlay").addEventListener("click",() => {
+  if (!audio.src) { showToast("Choose a song first."); return; }
+  if (audio.paused) audio.play().catch(() => setStatus("Tap play again to resume."));
+  else audio.pause();
+});
+$("#previous").addEventListener("click",() => moveQueue(-1));
+$("#next").addEventListener("click",() => moveQueue(1));
+$("#seek").addEventListener("input",() => {
+  if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = Number($("#seek").value) / 1000 * audio.duration;
+});
+$("#volume").addEventListener("input",() => { audio.volume = Number($("#volume").value); });
+audio.volume = 0.85;
+function syncPlayer() {
+  $("#currentTime").textContent = formatTime(audio.currentTime);
+  $("#duration").textContent = formatTime(audio.duration);
+  $("#seek").value = audio.duration ? Math.round(audio.currentTime / audio.duration * 1000) : 0;
+  $("#togglePlay").textContent = audio.paused ? "▶" : "Ⅱ";
+  $("#togglePlay").setAttribute("aria-label",audio.paused ? "Play" : "Pause");
+}
+audio.addEventListener("timeupdate",syncPlayer);
+audio.addEventListener("durationchange",syncPlayer);
+audio.addEventListener("playing",syncPlayer);
+audio.addEventListener("pause",syncPlayer);
+audio.addEventListener("ended",() => moveQueue(1));
+audio.addEventListener("waiting",() => setStatus("Buffering your Christmas song…"));
+audio.addEventListener("error",() => { setStatus("Audio source unavailable. Try another track."); syncPlayer(); });
+function makeSnow() {
+  const layer = $("#snow");
+  for (let i = 0; i < 28; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = i % 4 === 0 ? "✧" : "❄";
+    flake.style.left = (Math.random() * 100) + "%";
+    flake.style.opacity = String(0.25 + Math.random() * 0.55);
+    flake.style.fontSize = (7 + Math.random() * 11) + "px";
+    flake.style.animationDuration = (12 + Math.random() * 18) + "s";
+    flake.style.animationDelay = (-Math.random() * 25) + "s";
+    layer.appendChild(flake);
+  }
+}
+makeSnow();
+loadChart();
 </script>
-</body></html>`;
-async function callProvider(path,env){if(!env.NAZRIYA_API_KEY)throw Error("NAZRIYA_API_KEY is not configured");const r=await fetch(API+path,{headers:{"x-api-key":env.NAZRIYA_API_KEY,"accept":"application/json"}});const d=await r.json().catch(()=>({}));if(!r.ok||d.success===false){const e=Error(d.error||"Nazriya HTTP "+r.status);e.status=r.status;throw e;}return d;}
-function findTrackList(root){const priority=["results","trending","tracks","songs","items","data","result","videos","music","list"];const seen=new Set();function walk(v,depth){if(!v||depth>5||typeof v!=="object"||seen.has(v))return null;seen.add(v);if(Array.isArray(v)){if(v.length&&v.some(x=>x&&typeof x==="object"&&(x.title||x.name||x.track||x.song||x.videoTitle)))return v;for(const x of v){const got=walk(x,depth+1);if(got)return got;}return null;}for(const k of priority){if(k in v){const got=walk(v[k],depth+1);if(got)return got;}}for(const [k,x] of Object.entries(v)){if(!priority.includes(k)){const got=walk(x,depth+1);if(got)return got;}}return null;}return walk(root,0);}
-async function refresh(env){const d=await callProvider("/api/trending?n=100",env);const list=findTrackList(d)||[];if(!list.length)throw Error("Trending response shape unsupported; top-level keys: "+Object.keys(d||{}).join(","));const now=new Date().toISOString(),items=list.slice(0,100);const batch=[env.DB.prepare("DELETE FROM trending_tracks")];for(let i=0;i<items.length;i++){const t=items[i],id=String(t.id||t.videoId||t.video_id||t.url||t.title+"-"+i);batch.push(env.DB.prepare("INSERT INTO trending_tracks(track_id,title,artist,duration,thumbnail,source_url,position,updated_at) VALUES(?,?,?,?,?,?,?,?)").bind(id,String(t.title||t.name||t.track||t.song||t.videoTitle||"Unknown title"),String(Array.isArray(t.artists)?t.artists.join(", "):(t.artist||t.author||t.uploader||t.channel||t.creator||"")),String(t.duration||t.length||""),String(t.thumbnail||t.image||t.cover||t.artwork||(Array.isArray(t.thumbnails)?(t.thumbnails[t.thumbnails.length-1]?.url||t.thumbnails[t.thumbnails.length-1]||""):"")),String(t.url||t.link||t.videoUrl||t.watchUrl||""),i+1,now));}batch.push(env.DB.prepare("UPDATE refresh_state SET refreshed_at=?,track_count=?,last_error=NULL WHERE id=1").bind(now,items.length));await env.DB.batch(batch);return{count:items.length,refreshed_at:now};}
-export default {async fetch(req,env){if(req.method==="OPTIONS")return new Response(null,{headers:C});const u=new URL(req.url);try{if(u.pathname==="/"||u.pathname==="/index.html")return new Response(HOME,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store, no-cache, must-revalidate"}});if(u.pathname==="/api/health")return j({ok:true,service:"VELORA",database:!!env.DB});if(u.pathname==="/api/search/saved"){const n=Math.min(200,Math.max(1,Number(u.searchParams.get("limit")||100)));const q=(u.searchParams.get("q")||"").trim();const r=q?await env.DB.prepare("SELECT query,track_id AS id,title,artist,duration,thumbnail,source_url AS url,searched_at FROM search_results WHERE query=? ORDER BY searched_at DESC LIMIT ?").bind(q,n).all():await env.DB.prepare("SELECT query,track_id AS id,title,artist,duration,thumbnail,source_url AS url,searched_at FROM search_results ORDER BY searched_at DESC LIMIT ?").bind(n).all();return j({success:true,results:r.results||[]});}if(u.pathname==="/api/trending"){const n=Math.min(100,Math.max(1,Number(u.searchParams.get("limit")||100)));let r=await env.DB.prepare("SELECT track_id AS id,title,artist,duration,thumbnail,position,updated_at FROM trending_tracks ORDER BY position LIMIT ?").bind(n).all();let meta=await env.DB.prepare("SELECT refreshed_at,track_count,last_error FROM refresh_state WHERE id=1").first();if((!r.results||!r.results.length)&&!meta?.refreshed_at&&!meta?.last_error){try{await refresh(env);}catch(e){await env.DB.prepare("UPDATE refresh_state SET last_error=? WHERE id=1").bind(String(e.message||e).slice(0,500)).run();}r=await env.DB.prepare("SELECT track_id AS id,title,artist,duration,thumbnail,position,updated_at FROM trending_tracks ORDER BY position LIMIT ?").bind(n).all();meta=await env.DB.prepare("SELECT refreshed_at,track_count,last_error FROM refresh_state WHERE id=1").first();}let results=r.results||[];let source="trending";if(!results.length){const saved=await env.DB.prepare("SELECT track_id AS id,MAX(title) AS title,MAX(artist) AS artist,MAX(duration) AS duration,MAX(thumbnail) AS thumbnail,MAX(searched_at) AS updated_at FROM search_results GROUP BY track_id ORDER BY updated_at DESC LIMIT ?").bind(n).all();results=saved.results||[];source="saved-searches";}return j({success:true,results,meta:{...meta,source,track_count:results.length}});}if(u.pathname==="/api/admin/refresh"&&req.method==="POST"){if(!env.REFRESH_SECRET||req.headers.get("x-refresh-token")!==env.REFRESH_SECRET)return j({success:false,error:"Unauthorized"},401);return j({success:true,...await refresh(env)});}if(["/api/search","/api/audio","/api/video"].includes(u.pathname)){const q=(u.searchParams.get("q")||"").trim();if(!q)return j({success:false,error:"Missing q"},400);const d=await callProvider(u.pathname+"?q="+encodeURIComponent(q),env);if(u.pathname==="/api/search"){const list=findTrackList(d)||[];if(!list.length)return j({success:false,error:"Search provider returned no recognizable track list. Response keys: "+Object.keys(d||{}).join(",")},502);const searchedAt=new Date().toISOString();const rows=list.slice(0,50).map((t,i)=>{const title=String(t.title||t.name||t.track||t.song||t.videoTitle||"Unknown title").slice(0,500);const id=String(t.id||t.videoId||t.video_id||t.url||title+"-"+i).slice(0,500);const artist=String(Array.isArray(t.artists)?t.artists.join(", "):(t.artist||t.author||t.uploader||t.channel||t.creator||"")).slice(0,500);const duration=String(t.duration||t.length||"").slice(0,100);const thumbnail=String(t.thumbnail||t.image||t.cover||t.artwork||(Array.isArray(t.thumbnails)?(t.thumbnails[t.thumbnails.length-1]?.url||t.thumbnails[t.thumbnails.length-1]||""):"")).slice(0,2000);const sourceUrl=String(t.url||t.link||t.videoUrl||t.watchUrl||"").slice(0,2000);return{t,id,title,artist,duration,thumbnail,sourceUrl};});if(rows.length){await env.DB.batch(rows.map(x=>env.DB.prepare("INSERT INTO search_results(query,track_id,title,artist,duration,thumbnail,source_url,searched_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(query,track_id) DO UPDATE SET title=excluded.title,artist=excluded.artist,duration=excluded.duration,thumbnail=excluded.thumbnail,source_url=excluded.source_url,searched_at=excluded.searched_at").bind(q,x.id,x.title,x.artist,x.duration,x.thumbnail,x.sourceUrl,searchedAt)));}return j({success:true,results:rows.map(x=>({...x.t,title:x.title,id:x.id,artist:x.artist,duration:x.duration,thumbnail:x.thumbnail,url:x.sourceUrl})),saved_count:rows.length});}const media=d.audio||d.audio_url||d.stream||d.stream_url||d.url||d.data?.audio||d.data?.audio_url;const mediaUrl=typeof media==="string"?media:(media&&typeof media==="object"?(media.url||media.href||media.link):null);if(!mediaUrl)return j({success:false,error:"Audio provider returned no playable URL",response_keys:Object.keys(d||{})},502);return j({success:true,title:d.title||d.data?.title||q,audio:mediaUrl});}return j({success:false,error:"Not found"},404);}catch(e){return j({success:false,error:e.message||"Upstream error"},[401,403,429].includes(e.status)?e.status:502);}},async scheduled(_e,env,ctx){ctx.waitUntil(refresh(env).catch(e=>env.DB.prepare("UPDATE refresh_state SET last_error=? WHERE id=1").bind(String(e.message).slice(0,500)).run()));}};
+</body>
+</html>`;
+
+async function callProvider(path, env) {
+  if (!env.NAZRIYA_API_KEY) throw new Error("NAZRIYA_API_KEY is not configured");
+  const response = await fetch(API + path, {
+    headers: { "x-api-key": env.NAZRIYA_API_KEY, "accept": "application/json" }
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === false) {
+    const error = new Error(data.error || "Nazriya HTTP " + response.status);
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}
+
+function findTrackList(root) {
+  const priority = ["results","trending","tracks","songs","items","data","result","videos","music","list"];
+  const seen = new Set();
+  function walk(value, depth) {
+    if (!value || depth > 5 || typeof value !== "object" || seen.has(value)) return null;
+    seen.add(value);
+    if (Array.isArray(value)) {
+      if (value.length && value.some(item => item && typeof item === "object" && (item.title || item.name || item.track || item.song || item.videoTitle))) return value;
+      for (const item of value) {
+        const found = walk(item,depth + 1);
+        if (found) return found;
+      }
+      return null;
+    }
+    for (const key of priority) {
+      if (key in value) {
+        const found = walk(value[key],depth + 1);
+        if (found) return found;
+      }
+    }
+    for (const [key,item] of Object.entries(value)) {
+      if (!priority.includes(key)) {
+        const found = walk(item,depth + 1);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+  return walk(root,0);
+}
+
+async function seedChristmas(env) {
+  const now = new Date().toISOString();
+  const statements = [env.DB.prepare("DELETE FROM trending_tracks")];
+  for (const track of CHRISTMAS_TRACKS) {
+    statements.push(env.DB.prepare(
+      "INSERT INTO trending_tracks(track_id,title,artist,duration,thumbnail,source_url,position,updated_at) VALUES(?,?,?,?,?,?,?,?)"
+    ).bind(track.id,track.title,track.artist,track.duration,track.thumbnail,track.source_url,track.position,now));
+  }
+  statements.push(env.DB.prepare(
+    "UPDATE refresh_state SET refreshed_at=?,track_count=?,last_error=? WHERE id=1"
+  ).bind(now,CHRISTMAS_TRACKS.length,CHRISTMAS_VERSION));
+  await env.DB.batch(statements);
+  return { count: CHRISTMAS_TRACKS.length, refreshed_at: now, chart: "Christmas Top 100" };
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method === "OPTIONS") return new Response(null,{headers:C});
+    const url = new URL(request.url);
+    try {
+      if (url.pathname === "/" || url.pathname === "/index.html") {
+        return new Response(HOME,{
+          headers: {
+            "content-type":"text/html; charset=utf-8",
+            "cache-control":"no-store, no-cache, must-revalidate",
+            "x-content-type-options":"nosniff",
+            "x-frame-options":"DENY",
+            "referrer-policy":"strict-origin-when-cross-origin",
+            "permissions-policy":"camera=(), microphone=(), geolocation=()"
+          }
+        });
+      }
+      if (url.pathname === "/api/health") return json({success:true,service:"VELORA Christmas Edition",database:!!env.DB});
+      if (url.pathname === "/api/search/saved") {
+        const limit = Math.min(200,Math.max(1,Number(url.searchParams.get("limit") || 100)));
+        const query = (url.searchParams.get("q") || "").trim();
+        const result = query
+          ? await env.DB.prepare("SELECT query,track_id AS id,title,artist,duration,thumbnail,source_url AS url,searched_at FROM search_results WHERE query=? ORDER BY searched_at DESC LIMIT ?").bind(query,limit).all()
+          : await env.DB.prepare("SELECT query,track_id AS id,title,artist,duration,thumbnail,source_url AS url,searched_at FROM search_results ORDER BY searched_at DESC LIMIT ?").bind(limit).all();
+        return json({success:true,results:result.results || []});
+      }
+      if (url.pathname === "/api/trending") {
+        let meta = await env.DB.prepare("SELECT refreshed_at,track_count,last_error FROM refresh_state WHERE id=1").first();
+        if (meta?.last_error !== CHRISTMAS_VERSION || Number(meta?.track_count) !== CHRISTMAS_TRACKS.length) {
+          await seedChristmas(env);
+          meta = await env.DB.prepare("SELECT refreshed_at,track_count,last_error FROM refresh_state WHERE id=1").first();
+        }
+        const limit = Math.min(100,Math.max(1,Number(url.searchParams.get("limit") || 100)));
+        const result = await env.DB.prepare("SELECT track_id AS id,title,artist,duration,thumbnail,position,updated_at FROM trending_tracks ORDER BY position LIMIT ?").bind(limit).all();
+        return json({success:true,results:result.results || [],meta:{...meta,source:"christmas-2026",track_count:(result.results || []).length}});
+      }
+      if (url.pathname === "/api/admin/refresh" && request.method === "POST") {
+        if (!env.REFRESH_SECRET || request.headers.get("x-refresh-token") !== env.REFRESH_SECRET) {
+          return json({success:false,error:"Unauthorized"},401);
+        }
+        return json({success:true,...await seedChristmas(env)});
+      }
+      if (["/api/search","/api/audio","/api/video"].includes(url.pathname)) {
+        const query = (url.searchParams.get("q") || "").trim();
+        if (!query) return json({success:false,error:"Missing q"},400);
+        const data = await callProvider(url.pathname + "?q=" + encodeURIComponent(query),env);
+        if (url.pathname === "/api/search") {
+          const list = findTrackList(data) || [];
+          if (!list.length) return json({success:false,error:"Search provider returned no recognizable track list",response_keys:Object.keys(data || {})},502);
+          const searchedAt = new Date().toISOString();
+          const rows = list.slice(0,50).map((track,index) => {
+            const title = String(track.title || track.name || track.track || track.song || track.videoTitle || "Unknown title").slice(0,500);
+            const id = String(track.id || track.videoId || track.video_id || track.url || title + "-" + index).slice(0,500);
+            const artist = String(Array.isArray(track.artists) ? track.artists.join(", ") : (track.artist || track.author || track.uploader || track.channel || track.creator || "")).slice(0,500);
+            const duration = String(track.duration || track.length || "").slice(0,100);
+            const thumbnail = String(track.thumbnail || track.image || track.cover || track.artwork || "").slice(0,2000);
+            const sourceUrl = String(track.url || track.link || track.videoUrl || track.watchUrl || "").slice(0,2000);
+            return { track,id,title,artist,duration,thumbnail,sourceUrl };
+          });
+          if (rows.length) {
+            await env.DB.batch(rows.map(row => env.DB.prepare(
+              "INSERT INTO search_results(query,track_id,title,artist,duration,thumbnail,source_url,searched_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(query,track_id) DO UPDATE SET title=excluded.title,artist=excluded.artist,duration=excluded.duration,thumbnail=excluded.thumbnail,source_url=excluded.source_url,searched_at=excluded.searched_at"
+            ).bind(query,row.id,row.title,row.artist,row.duration,row.thumbnail,row.sourceUrl,searchedAt)));
+          }
+          return json({success:true,results:rows.map(row => ({...row.track,title:row.title,id:row.id,artist:row.artist,duration:row.duration,thumbnail:row.thumbnail,url:row.sourceUrl})),saved_count:rows.length});
+        }
+        const media = url.pathname === "/api/video"
+          ? (data.video || data.video_url || data.stream || data.stream_url || data.url || data.data?.video || data.data?.url)
+          : (data.audio || data.audio_url || data.stream || data.stream_url || data.url || data.data?.audio || data.data?.audio_url);
+        const mediaUrl = typeof media === "string" ? media : (media && typeof media === "object" ? (media.url || media.href || media.link) : null);
+        if (!mediaUrl) return json({success:false,error:(url.pathname === "/api/video" ? "Video" : "Audio") + " provider returned no playable URL",response_keys:Object.keys(data || {})},502);
+        return json({success:true,title:data.title || data.data?.title || query,[url.pathname === "/api/video" ? "video" : "audio"]:mediaUrl});
+      }
+      return json({success:false,error:"Not found"},404);
+    } catch (error) {
+      const status = [400,401,403,429].includes(error.status) ? error.status : 502;
+      return json({success:false,error:error.message || "Upstream error"},status);
+    }
+  },
+  async scheduled(_event,env,context) {
+    context.waitUntil(seedChristmas(env).catch(async error => {
+      await env.DB.prepare("UPDATE refresh_state SET last_error=? WHERE id=1").bind(String(error.message || error).slice(0,500)).run();
+    }));
+  }
+};
