@@ -372,7 +372,7 @@ audio.addEventListener("error",()=>{syncPlayer();if(activeAudioFailure)activeAud
 loadChart();
 </script>
 </body>
-</html>
+</html>`;
 
 async function callProvider(path,env){if(!env.NAZRIYA_API_KEY)throw Error("NAZRIYA_API_KEY is not configured");const r=await fetch(API+path,{headers:{"x-api-key":env.NAZRIYA_API_KEY,"accept":"application/json"}});const d=await r.json().catch(()=>({}));if(!r.ok||d.success===false){const e=Error(d.error||"Nazriya HTTP "+r.status);e.status=r.status;throw e;}return d;}
 function findTrackList(root){const priority=["results","trending","tracks","songs","items","data","result","videos","music","list"];const seen=new Set();function walk(v,depth){if(!v||depth>5||typeof v!=="object"||seen.has(v))return null;seen.add(v);if(Array.isArray(v)){if(v.length&&v.some(x=>x&&typeof x==="object"&&(x.title||x.name||x.track||x.song||x.videoTitle)))return v;for(const x of v){const got=walk(x,depth+1);if(got)return got;}return null;}for(const k of priority){if(k in v){const got=walk(v[k],depth+1);if(got)return got;}}for(const [k,x] of Object.entries(v)){if(!priority.includes(k)){const got=walk(x,depth+1);if(got)return got;}}return null;}return walk(root,0);}
