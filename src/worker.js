@@ -9,7 +9,7 @@ const HOME = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071b16">
+<meta name="theme-color" content="#fbf7f4">
 <meta name="description" content="VELORA Christmas Edition — a hundred songs for the most wonderful time of the year.">
 <title>VELORA — Christmas Edition</title>
 <style>
@@ -134,6 +134,80 @@ main{padding-top:28px}
 @media(max-width:850px){.hero{padding:38px 34px;min-height:380px}.hero-art{transform:scale(.86)}.nav-links{gap:15px}.wrap{padding:0 22px}}
 @media(max-width:650px){body{padding-bottom:150px}.wrap{padding:0 15px}.nav{height:66px}.brand-mark{width:38px;height:38px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.nav-links{display:none}.season-pill{font-size:9px;padding:7px 10px}.hero{grid-template-columns:1fr;min-height:0;padding:30px 23px 18px;border-radius:23px}.hero h1{font-size:55px}.hero p{font-size:12px}.hero-art{min-height:190px;transform:none;margin-top:2px}.album-card{width:138px;height:170px;border-radius:15px}.album-card:before,.album-card:after{width:120px;height:120px}.album-star{font-size:35px}.album-title{font-size:17px}.album-caption{font-size:6px}.ornament.one{width:37px;height:37px;top:6px;right:14%}.ornament.two{width:24px;height:24px;bottom:10px;left:14%}.stats{gap:7px;margin:13px 0 30px}.stat{padding:11px 9px;gap:7px}.stat-icon{width:29px;height:29px;font-size:13px}.stat strong{font-size:13px}.stat small{font-size:8px}.section{margin:30px 0}.section-head h2{font-size:27px}.section-head p{font-size:10px}.search-panel{max-width:none}.track-grid{grid-template-columns:1fr;gap:6px}.track{padding:9px}.cover{width:45px;height:45px;flex-basis:45px}.featured-grid{grid-template-columns:1fr}.feature-card{min-height:120px}.footer{font-size:9px}.player{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.player-inner{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.now{grid-column:1;grid-row:1}.player-center{grid-column:1/-1;grid-row:2}.volume{display:none}.controls{gap:17px}.timeline{margin-top:2px}.toast{bottom:138px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* VELORA editorial light refresh — colorful, layered, motion-led */
+:root{color-scheme:light;--bg:#fbf7f4;--panel:#fff;--panel2:#f5efff;--green:#28765f;--mint:#3e9677;--red:#d45172;--red2:#9d3c64;--gold:#b77c32;--cream:#302b39;--muted:#81798a;--line:#30233b16;--shadow:0 24px 70px #46304c18}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:radial-gradient(ellipse at 7% 8%,#ffd9e7a6,transparent 28%),radial-gradient(ellipse at 91% 16%,#ddd3ffad,transparent 29%),radial-gradient(ellipse at 70% 76%,#d9f0e5a0,transparent 31%),var(--bg);color:var(--cream)}
+header{background:#fffaf5d9;border-bottom:1px solid #5b3a5b18;box-shadow:0 8px 32px #44304a08}
+.brand-name{color:#30283b}.brand-name span{color:#d45172}.brand-sub{color:#8b8290}
+.nav-links{color:#655d6c}.nav-links a:hover,.nav-links button:hover{color:#c64d73}
+.season-pill{border-color:#d4517240;background:linear-gradient(110deg,#ffe5ec,#f0e8ff);color:#a83f68}
+.lights{opacity:.72;filter:drop-shadow(0 2px 6px #df9b7c55)}
+.snowflake{color:#c9b5e8;text-shadow:0 0 12px #c9b5e877}
+.hero{border:1px solid #ffffffc9;background:linear-gradient(112deg,#fffdf9 0%,#fff0f5 47%,#eeeaff 100%);box-shadow:0 28px 80px #6a456c1b}
+.hero:before{background:radial-gradient(circle at 78% 43%,#f7b8d966,transparent 29%),radial-gradient(circle at 98% 0,#bba9ff66,transparent 31%),linear-gradient(130deg,transparent 50%,#ffffff50)}
+.hero:after{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:13%;top:-210px;border-radius:50%;background:linear-gradient(135deg,#ffb6d1aa,#b9aaff88);filter:blur(20px);pointer-events:none}
+.hero h1{color:#332b3d}.hero h1 em{color:#c84e78;text-shadow:0 8px 30px #e5a1c344}
+.hero p{color:#746b7b}.hero-note{color:#887d8c}
+.eyebrow,.kicker{color:#bd5276}.eyebrow:before{background:#bd5276}
+.btn-gold{background:linear-gradient(115deg,#e85e8c,#bd6de0 58%,#8d82eb);color:#fff;box-shadow:0 12px 28px #cf6caa3b}
+.btn-gold:hover{box-shadow:0 16px 34px #c35d9a55}
+.btn-glass{border:1px solid #d8c9e7;background:#ffffffbd;color:#51445f;box-shadow:0 8px 22px #60436c0c}
+.btn-glass:hover{background:#fff;color:#a44878}
+.album-glow{background:linear-gradient(135deg,#f5a6c9a8,#a89af5a8);filter:blur(48px)}
+.album-card{border:1px solid #ffffffa6;background:linear-gradient(150deg,#f06e9a 0%,#a35bd2 48%,#4858a7 100%);box-shadow:0 28px 70px #72518b55,0 0 0 10px #ffffff55;transition:filter .4s,box-shadow .4s}
+.album-card:before,.album-card:after{border-color:#ffffff55}
+.album-star{color:#fff4d5;text-shadow:0 0 24px #fff8}.album-title{color:#fff}.album-caption{color:#ffe3ed}
+.ornament{border-color:#fff;background:radial-gradient(circle at 30% 25%,#fff,#ff8caf 24%,#b84270 70%);box-shadow:0 14px 30px #8d467344}
+.ornament.two{background:radial-gradient(circle at 30% 25%,#fff,#f8d68c 24%,#c17b3a 70%)}
+.spark{color:#cf8d47}
+.stats{gap:14px}.stat{border:1px solid #fff;background:#ffffffc9;box-shadow:0 12px 32px #49334e0b;backdrop-filter:blur(12px)}
+.stat-icon{background:linear-gradient(135deg,#ffe1ec,#e9e2ff);color:#bb5481}
+.stat strong{color:#342d3d}.stat small{color:#898091}
+.section-head h2{color:#342d3d}.section-head p{color:#857c8c}
+.count{border-color:#d4517240;background:#fff4f7;color:#b44d72}
+.search-panel{border:1px solid #e9dfeb;background:#ffffffd9;box-shadow:0 10px 28px #45334c0a}
+.search-panel input{color:#332c3b}.search-panel input::placeholder{color:#a49aa9}
+.search-panel button{background:linear-gradient(120deg,#e85e8c,#b66ce0);color:#fff;box-shadow:0 6px 15px #d36b9c33}
+.filter{border-color:#e9e0ed;background:#ffffffb8;color:#756b7e}
+.filter.active,.filter:hover{border-color:#d98bad;background:linear-gradient(110deg,#ffe7ef,#f0eaff);color:#b44772}
+.track{border-color:#eee7f0;background:linear-gradient(115deg,#ffffffed,#fffafc);box-shadow:0 7px 20px #46304c08}
+.track:hover{background:linear-gradient(110deg,#fff0f5,#f3efff);border-color:#e7b2c9;transform:translateY(-3px);box-shadow:0 15px 30px #64436d13}
+.rank{color:#9b91a0}.track-info strong{color:#342d3d}.track-info small{color:#8b8292}
+.icon-btn{color:#8a8192}.icon-btn:hover{color:#bd4f7b;background:#fff0f5;border-color:#edc3d5}.icon-btn.fav{color:#df557f}
+.play-btn{background:linear-gradient(135deg,#ec6d98,#b36fe1);color:#fff;box-shadow:0 5px 14px #c76b9d33}
+.play-btn:hover{background:linear-gradient(135deg,#f27ba4,#a77aee);color:#fff}
+.empty{border-color:#e8dce9;color:#857b8d;background:#ffffffa8}
+.feature-card,.feature-card:nth-child(2),.feature-card:nth-child(3){border-color:#ffffff;background:linear-gradient(135deg,#e4f4ec,#d3eae3 62%,#e9f5ef);box-shadow:0 15px 35px #45334c0b}
+.feature-card:nth-child(2){background:linear-gradient(135deg,#ffe5ed,#f8d7e5 62%,#f0e2fb)}
+.feature-card:nth-child(3){background:linear-gradient(135deg,#fff0d9,#f8e2bd 62%,#f3e6ff)}
+.feature-card:hover{border-color:#e8b2cc;box-shadow:0 20px 42px #59406417}
+.feature-card h3{color:#382e41}.feature-card p{color:#786d80}.feature-card:after{color:#ffffff80}
+.footer{border-color:#e8dfe9;color:#918797}.footer b{color:#c45179}
+.player{background:#fffaf5ed;border-top:1px solid #eadce9;box-shadow:0 -12px 45px #44304a16;backdrop-filter:blur(28px)}
+.now-cover{position:relative;overflow:hidden;background:linear-gradient(145deg,#ed7099,#ad70df 58%,#6275d4);box-shadow:0 8px 20px #9a5aa633}
+.now-info strong{color:#342d3d}.now-info small{color:#8d8293}
+.controls button{color:#716779}.controls button:hover{background:#f5eaf4;color:#b34e79}
+.controls .main-play{background:linear-gradient(135deg,#e85e8c,#b66ce0);color:#fff;box-shadow:0 0 22px #d36b9c44}
+.timeline span{color:#8d8292}
+.timeline input,.volume input{background:linear-gradient(90deg,#e65f91,#b76ee0,#7c8ce9)}
+.timeline input::-webkit-slider-thumb,.volume input::-webkit-slider-thumb{background:#fff;border:2px solid #c45d93;box-shadow:0 2px 8px #79518a33}
+.volume{color:#bb5481}.status-line{color:#8a8090}
+.toast{border-color:#edc4d7;background:linear-gradient(120deg,#fff9fc,#f3edff);color:#44354e;box-shadow:0 18px 45px #55365b22}
+.mini-wave{position:absolute;inset:auto 0 7px;display:flex;justify-content:center;align-items:center;gap:2px;height:12px;opacity:0;transition:opacity .2s}
+.mini-wave i{display:block;width:2px;height:4px;border-radius:3px;background:#fff}
+.player.is-playing .mini-wave{opacity:1}
+.player.is-playing .mini-wave i{animation:velora-wave .7s ease-in-out infinite alternate}
+.player.is-playing .mini-wave i:nth-child(2){animation-delay:.16s}
+.player.is-playing .mini-wave i:nth-child(3){animation-delay:.32s}
+.player.is-playing .mini-wave i:nth-child(4){animation-delay:.08s}
+@keyframes velora-wave{from{height:3px}to{height:12px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:650px){.hero{background:linear-gradient(145deg,#fffdf9,#fff0f5 58%,#f0ebff)}.feature-card,.feature-card:nth-child(2),.feature-card:nth-child(3){min-height:122px}.player{background:#fffaf5f5}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}.mini-wave i{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -214,7 +288,7 @@ main{padding-top:28px}
 
 <div class="player">
   <div class="player-inner">
-    <div class="now"><div class="now-cover" id="nowCover">✦</div><div class="now-info"><strong id="nowTitle">Choose your Christmas song</strong><small id="nowArtist">VELORA HOLIDAY PLAYER</small></div></div>
+    <div class="now"><div class="now-cover" id="nowCover" aria-hidden="true">✦<span class="mini-wave"><i></i><i></i><i></i><i></i></span></div><div class="now-info"><strong id="nowTitle">Choose your Christmas song</strong><small id="nowArtist">VELORA HOLIDAY PLAYER</small></div></div>
     <div class="player-center">
       <div class="controls"><button id="previous" type="button" aria-label="Previous track">|◀</button><button id="togglePlay" class="main-play" type="button" aria-label="Play">▶</button><button id="next" type="button" aria-label="Next track">▶|</button></div>
       <div class="timeline"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div>
@@ -439,6 +513,8 @@ function syncPlayer() {
 audio.addEventListener("timeupdate",syncPlayer);
 audio.addEventListener("durationchange",syncPlayer);
 audio.addEventListener("playing",()=>{syncPlayer();if(currentTrack)setStatus("Now playing · "+(currentTrack.title||"Christmas song"));});
+audio.addEventListener("playing",()=>document.querySelector(".player").classList.add("is-playing"));
+audio.addEventListener("pause",()=>document.querySelector(".player").classList.remove("is-playing"));
 audio.addEventListener("pause",syncPlayer);
 audio.addEventListener("ended",() => moveQueue(1));
 audio.addEventListener("waiting",syncPlayer);
@@ -457,6 +533,26 @@ function makeSnow() {
     layer.appendChild(flake);
   }
 }
+function setupScrollMotion() {
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  const items = document.querySelectorAll(".hero,.stats,.section,.footer,.feature-card");
+  items.forEach((element,index) => {
+    element.classList.add("reveal");
+    element.style.setProperty("--reveal-delay",(index % 4) * 65 + "ms");
+  });
+  const observer = new IntersectionObserver((entries,observerRef) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observerRef.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12,rootMargin:"0px 0px -28px 0px"});
+  items.forEach(element => observer.observe(element));
+}
+
+setupScrollMotion();
 makeSnow();
 loadChart();
 </script>
